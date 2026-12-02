@@ -548,7 +548,7 @@ If you deployed using the Terraform template, the instance template references t
 gcloud compute instance-groups managed rolling-action replace {network_name}-mig --region {REGION} --max-surge 3 --max-unavailable 0
 ```
 
-`--max-unavailable 0` keeps each existing VM serving until its replacement is ready. The group has no autohealing health check, so a new VM counts as ready after it has been running for 10 minutes (the `min_ready_sec` value in the template's update policy).
+The flags keep every existing VM serving until its replacement has been running for 10 minutes, giving the new operator time to start and attest, so the refresh causes no downtime and takes about 10 minutes. Don't drop `--max-unavailable 0`: without it, gcloud can take every VM offline at once when `min_replicas` is small.
 
 :::note
 - Don't use `rolling-action restart`, which keeps the existing boot disk and image.
