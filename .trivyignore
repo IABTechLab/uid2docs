@@ -106,3 +106,7 @@ GHSA-6q48-6c7w-9gw2
 # CVE-2023-54404 — zod (HIGH). Not vulnerable.
 # See: UID2-8176
 CVE-2023-54404 exp:2027-04-26
+
+# CVE-2026-137199 — cross-spawn (CRITICAL). Not vulnerable.
+# See: UID2-8466
+CVE-2026-137199
