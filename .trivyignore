@@ -110,3 +110,7 @@ CVE-2023-54404 exp:2027-04-26
 # CVE-2026-137199 — cross-spawn (CRITICAL). Not vulnerable.
 # See: UID2-8466
 CVE-2026-137199
+
+# CVE-2026-140004 — websocket-driver (CRITICAL). Not vulnerable.
+# See: UID2-8491
+CVE-2026-140004
