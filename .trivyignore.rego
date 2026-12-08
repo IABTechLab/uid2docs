@@ -21,3 +21,17 @@ ignore if {
 	startswith(input.PkgIdentifier.PURL, "pkg:npm/")
 	uid_shared_availability_only
 }
+
+# UID2-8522: these packages serve the local Docusaurus development server.
+# Recheck their dependency paths if the site changes its build or hosting model.
+dev_server_packages := {
+	"launch-editor",          # UID2-8126
+	"webpack-dev-middleware", # UID2-8007
+	"websocket-driver",       # UID2-8491
+}
+
+ignore if {
+	input.Type == "vulnerability"
+	startswith(input.PkgIdentifier.PURL, "pkg:npm/")
+	input.PkgName in dev_server_packages
+}
