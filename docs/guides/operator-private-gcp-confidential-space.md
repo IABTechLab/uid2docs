@@ -209,6 +209,8 @@ Download the ZIP file listed in [Operator version](#operator-version) in the GCP
 
 Provide values for the input parameters, as needed, in the `terraform.tfvars` file that you downloaded. Some are required, others are optional.
 
+If the `terraform.tfvars` file sets `debug_mode`, remove that line.
+
 1. Provide values for the required input parameters shown in the following table:
 
    | Name | Type | Default | Required | Description |
