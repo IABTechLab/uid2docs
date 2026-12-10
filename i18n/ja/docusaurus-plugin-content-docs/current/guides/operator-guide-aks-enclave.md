@@ -103,7 +103,7 @@ Kubernetes の `kubectl` コマンドラインインターフェイスをイン�
 
 | Environment | Details |
 | :--- | :--- |
-| Integration (`integ`) | テスト専用です。デバッグモードはテスト環境で利用可能です。 |
+| Integration (`integ`) | テスト専用です。 |
 | Production (`prod`) | 本番トラフィックを管理するためのものです。 |
 
 ## Deployment
