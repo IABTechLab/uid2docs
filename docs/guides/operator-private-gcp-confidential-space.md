@@ -548,12 +548,12 @@ If you deployed using the Terraform template, the instance template references t
 gcloud compute instance-groups managed rolling-action replace {network_name}-mig --region {REGION} --max-surge 3 --max-unavailable 0
 ```
 
-These flags, together with the template's 10-minute wait before a new VM counts as ready (`min_ready_sec`), keep every existing VM serving until its replacement has been running for 10 minutes, giving the new operator time to start and attest, so the refresh causes no downtime and takes about 10 minutes. Don't drop `--max-unavailable 0`: without it, gcloud can take every VM offline at once when `min_replicas` is small.
+These flags, together with the template's 10-minute wait before a new VM counts as ready (`min_ready_sec`), keep every existing VM serving until its replacement has been running for 10 minutes, giving the new operator time to start and attest, so the refresh causes no downtime. It replaces up to three VMs at a time, so it takes about 10 minutes for every three VMs in the group. Don't drop `--max-unavailable 0`: without it, gcloud can take every VM offline at once when `min_replicas` is small.
 
 :::note
 - Don't use `rolling-action restart`, which keeps the existing boot disk and image.
 - Re-running `terraform apply` doesn't refresh the image, because the template doesn't change.
-- After a `rolling-action replace`, the next `terraform plan` shows a change to the instance group's version name. Applying it replaces all VMs again, also without downtime, in about 10 minutes.
+- After a `rolling-action replace`, the next `terraform plan` shows a change to the instance group's version name. Applying it replaces all VMs again in the same way, without downtime.
 :::
 
 If you deployed using the gcloud CLI, delete and recreate your instances with `--image-family confidential-space`. For details, see [Upgrading&#8212;gcloud CLI](#upgradinggcloud-cli).
