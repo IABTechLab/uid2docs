@@ -34,7 +34,7 @@ UID2 Private Operator for Azure は、次の地域ではサポートされてい
 
 | Version Name | Version Number  | Release Notes | Azure Download |  Date | Deprecation Date |
 | ------- | ------ | ------ | ------ | ------ | ------ |
-| H1 2026 | v5.70.159 | [v5.70.159](https://github.com/IABTechLab/uid2-operator/releases/tag/v5.70.159-r13) | [azure-cc-deployment-files-5.70.159-r13.zip](https://github.com/IABTechLab/uid2-operator/releases/download/v5.70.159-r13/azure-cc-deployment-files-5.70.159-r13.zip) | November 3, 2026 | June 30, 2027 |
+| H1 2026 | v5.70.159 | [v5.70.159](https://github.com/IABTechLab/uid2-operator/releases/tag/v5.70.159-r15) | [azure-cc-deployment-files-5.70.159-r15.zip](https://github.com/IABTechLab/uid2-operator/releases/download/v5.70.159-r15/azure-cc-deployment-files-5.70.159-r15.zip) | November 5, 2026 | June 30, 2027 |
 
 :::note
 サポートされているバージョンと非推奨日については、[Private Operator versions](../ref-info/deprecation-schedule.md#private-operator-versions) を参照してください。
