@@ -209,6 +209,8 @@ Download the ZIP file listed in [Operator version](#operator-version) in the GCP
 
 Provide values for the input parameters, as needed, in the `terraform.tfvars` file that you downloaded. Some are required, others are optional.
 
+If the `terraform.tfvars` file sets `debug_mode`, remove that line.
+
 1. Provide values for the required input parameters shown in the following table:
 
    | Name | Type | Default | Required | Description |
@@ -236,7 +238,6 @@ Provide values for the input parameters, as needed, in the `terraform.tfvars` fi
    | `min_replicas` | `number` | `1` | no | Indicates the minimum number of replicas you want to deploy. |
    | `max_replicas` | `number` | `1` | no | Indicates the maximum number of replicas you want to deploy. |
    | `uid_operator_key_secret_name` | `string` | `"secret-operator-key"` | no | The name that you specify for your operator key secret. The Terraform template creates a secret in the GCP Secret Manager to hold the `uid_operator_key` value. You can define the name; for example, `uid2-operator-operator-key-secret-integ`. |
-   | `debug_mode` | `bool`  | `false` | no | Do not set to `true` unless you are working with the UID2 team to debug an issue. In any other circumstances, if you set this flag to `true`, attestation will fail. The `terraform.tfvars` file in the download sets `debug_mode = true`: change it to `false`, or remove the line. |
 
 #### Run Terraform
 
@@ -422,6 +423,10 @@ Placeholder values are defined in the following table.
 | `{OPERATOR_IMAGE}` | The Docker image URL for the UID2 Private Operator for GCP, used in configuration.<br/>This can be found in the `terraform.tfvars` file in the GCP download file (see [Operator version](#operator-version)). |
 | `{OPERATOR_KEY_SECRET_FULL_NAME}` | The full name that you specified for the Operator Key secret (see [Create secret for the operator key in Secret Manager](#create-secret-for-the-operator-key-in-secret-manager)), including the path, in the format `projects/<project_id>/secrets/<secret_id>/versions/<version>`. For example: `projects/111111111111/secrets/uid2-operator-operator-key-secret-integ/versions/1`. |
 
+:::note
+Operator versions released before December 2026 also require `tee-env-CORE_BASE_URL` and `tee-env-OPTOUT_BASE_URL` in the `--metadata` value: `https://core-integ.uidapi.com` and `https://optout-integ.uidapi.com` for integration, or `https://core-prod.uidapi.com` and `https://optout-prod.uidapi.com` for production. Later versions use the URLs built into the image, so don't set these variables. Also don't set `tee-env-DEBUG_MODE` or `tee-env-SKIP_VALIDATIONS`. In production, attestation fails if `DEBUG_MODE` or `SKIP_VALIDATIONS` is set to any value, or if a URL variable is set to anything other than the production value shown here.
+:::
+
 ##### Sample deployment script&#8212;integ
 
 The following example of the deployment script for the integration environment uses some placeholder values.
@@ -437,7 +442,7 @@ $ gcloud compute instances create {INSTANCE_NAME} \
   --image-project confidential-space-images \
   --image-family confidential-space \
   --service-account {SERVICE_ACCOUNT} \
-  --metadata ^~^tee-image-reference={OPERATOR_IMAGE}~tee-container-log-redirect=true~tee-restart-policy=Never~tee-env-DEPLOYMENT_ENVIRONMENT=integ~tee-env-API_TOKEN_SECRET_NAME={OPERATOR_KEY_SECRET_FULL_NAME}~tee-env-CORE_BASE_URL=https://core-integ.uidapi.com~tee-env-OPTOUT_BASE_URL=https://optout-integ.uidapi.com
+  --metadata ^~^tee-image-reference={OPERATOR_IMAGE}~tee-container-log-redirect=true~tee-restart-policy=Never~tee-env-DEPLOYMENT_ENVIRONMENT=integ~tee-env-API_TOKEN_SECRET_NAME={OPERATOR_KEY_SECRET_FULL_NAME}
 ```
 
 ##### Sample deployment script&#8212;prod
@@ -459,7 +464,7 @@ $ gcloud compute instances create {INSTANCE_NAME} \
   --image-project confidential-space-images \
   --image-family confidential-space \
   --service-account {SERVICE_ACCOUNT} \
-  --metadata ^~^tee-image-reference={OPERATOR_IMAGE}~tee-container-log-redirect=true~tee-restart-policy=Never~tee-env-DEPLOYMENT_ENVIRONMENT=prod~tee-env-API_TOKEN_SECRET_NAME={OPERATOR_KEY_SECRET_FULL_NAME}~tee-env-CORE_BASE_URL=https://core-prod.uidapi.com~tee-env-OPTOUT_BASE_URL=https://optout-prod.uidapi.com
+  --metadata ^~^tee-image-reference={OPERATOR_IMAGE}~tee-container-log-redirect=true~tee-restart-policy=Never~tee-env-DEPLOYMENT_ENVIRONMENT=prod~tee-env-API_TOKEN_SECRET_NAME={OPERATOR_KEY_SECRET_FULL_NAME}
 ```
 
 #### Run the script
@@ -529,9 +534,13 @@ If you're upgrading to a new version, the upgrade process depends on the deploym
 
 If you previously deployed the Private Operator for GCP using the Terraform template, compare the latest version of the template with the one you used when you deployed. If there are changes, make sure to redeploy to include all the updates.
 
+If your `terraform.tfvars` file sets `debug_mode`, remove that line.
+
 ### Upgrading&#8212;gcloud CLI
 
 If you deployed using the gcloud CLI, you must manually bring up new instances that use the new `{OPERATOR_IMAGE}` and then shut down old instances.
+
+When you upgrade from a version released before December 2026 to a later version, remove `tee-env-CORE_BASE_URL`, `tee-env-OPTOUT_BASE_URL`, and, if you set them, `tee-env-DEBUG_MODE` and `tee-env-SKIP_VALIDATIONS` from the `--metadata` value. For details, see [Placeholder values and definitions](#placeholder-values-and-definitions).
 
 If you previously set up a load balancer manually, you'll also need to update the mapping for the load balancer.
 
