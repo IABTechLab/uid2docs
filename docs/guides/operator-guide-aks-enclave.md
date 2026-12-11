@@ -103,7 +103,7 @@ You'll receive separate `{OPERATOR_KEY}` values for each environment. Be sure to
 
 | Environment | Details |
 | :--- | :--- |
-| Integration (`integ`) | For testing only. Debug mode is available in the integration environment. |
+| Integration (`integ`) | For testing only. |
 | Production (`prod`) | For managing production traffic. |
 
 ## Deployment
