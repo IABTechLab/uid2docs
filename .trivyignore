@@ -114,3 +114,11 @@ CVE-2026-137199
 # CVE-2026-140004 — websocket-driver (CRITICAL). Not vulnerable.
 # See: UID2-8491
 CVE-2026-140004
+
+# CVE-2026-137197 — cross-spawn (HIGH). Not vulnerable.
+# See: UID2-8520
+CVE-2026-137197
+
+# CVE-2026-137198 — cross-spawn (HIGH). Not vulnerable.
+# See: UID2-8521
+CVE-2026-137198
