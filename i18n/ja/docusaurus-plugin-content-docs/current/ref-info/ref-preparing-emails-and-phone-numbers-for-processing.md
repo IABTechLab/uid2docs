@@ -46,8 +46,8 @@ UID2 SDK、または Prebid.js インテグレーション、Android/iOS イン�
       <td>[Email address normalization](../getting-started/gs-normalization-encoding#email-address-normalization)<br/>[Email address hashing and encoding](../getting-started/gs-normalization-encoding#email-address-hashing-and-encoding)</td>
     </tr>
     <tr>
-      <td>Phone Number</td>      
-      <td>以下のいずれかでなければなりません：<ul><li>国番号を含む正規化された平文（ハッシュ化・エンコードされていない状態）の電話番号</li><li>正規化され、ハッシュ化され、さらにBase64エンコードされたもの</li></ul></td>
+      <td>Phone Number</td>
+      <td>以下のいずれかでなければなりません:<ul><li>国番号を含む正規化された平文（ハッシュ化・エンコードされていない状態）の電話番号</li><li>正規化され、ハッシュ化され、さらに Base64 エンコードされたもの</li></ul></td>
       <td>[Phone number normalization](../getting-started/gs-normalization-encoding#phone-number-normalization)<br/>[Phone number hashing and encoding](../getting-started/gs-normalization-encoding#phone-number-hashing-and-encoding)</td>
     </tr>
  </tbody>

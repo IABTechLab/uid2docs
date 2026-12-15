@@ -26,6 +26,10 @@ Databricks Clean Rooms 環境をセットアップしたら、UID2 サービス�
 [**GWH__EE or MC for listing update when available. https://www.databricks.com/company/partners/technology?**] 
 -->
 
+:::note
+**オーディエンスデータを The Trade Desk に送信しますか?** Python または Databricks から、ファーストパーティ、サードパーティ、オフラインコンバージョン、またはオプトアウトを含むデータをオンボードする場合、`ttd-data` および `ttd-databricks` SDK は、メールアドレスと電話番号を UID2 に変換し、それらを 1 回の呼び出しで The Trade Desk に送信できます。UID2 の Public Operator または独自の Private Operator を使用できます。詳細については、[Data API SDK における UID2 のサポート](https://open.thetradedesk.com/advertiser/docsApp/GuidesAdvertiser/data/doc/DataAPISDK) を参照してください。
+:::
+
 ## Functionality
 
 以下の表は、UID2 Databricks インテグレーションで利用可能な機能をまとめたものです。
@@ -50,22 +54,24 @@ UID2 処理に Databricks をインテグレーションする主なメリット
 
 ## Integration steps
 
-概要レベルでは、Databricks インテグレーションをセットアップし、データを処理する手順は以下の通りです。
+Databricks インテグレーションをセットアップしてデータを処理するには、以下の手順に従ってください。
 
-1. [UID2 コラボレーション用のクリーンルームを作成する](#create-clean-room-for-uid2-collaboration)。
+1. [UID2 コラボレーション用のクリーンルームを作成する](#create-a-clean-room-for-uid2-collaboration)。
 1. [Databricks 共有識別子を UID2 担当者に送信する](#send-sharing-identifier-to-uid2-contact)。
 1. [クリーンルームにデータを追加する](#add-data-to-the-clean-room)。
 1. クリーンルームのノートブックを実行して [DII をマッピングする](#map-dii)。
 
-### Create clean room for UID2 collaboration
+### Create a clean room for UID2 collaboration
 
-出発点として、Databricks Clean Rooms 環境（UID2 とコラボレーションしてデータを処理するための安全な環境）を作成します。
+Databricks Clean Rooms でクリーンルームを作成します。クリーンルームは、UID2 とコラボレーションしてデータを処理するための安全な環境です。
 
 Databricks ドキュメントの [Create clean rooms](https://docs.databricks.com/aws/en/clean-rooms/create-clean-room) の手順に従ってください。接続する [UID2 環境](../getting-started/gs-environments) に基づいて、正しい共有識別子を使用してください。[UID2 sharing identifiers](#uid2-sharing-identifiers) を参照してください。
 
 :::important
-クリーンルームを作成した後は、コラボレーターを変更することはできません。Databricks Python SDK を使用してクリーンルームを作成する場合など、クリーンルームのコラボレーターのエイリアスを設定するオプションがある場合、自身のコラボレーターエイリアスは `creator`、UID2 コラボレーターエイリアスは `collaborator` である必要があります。Databricks Web UI を使用してクリーンルームを作成する場合は、正しいコラボレーターエイリアスが自動的に設定されます。
+クリーンルームは、コンプライアンスセキュリティプロファイル (CSP) が設定されていない Databricks ワークスペースから作成してください。CSP が設定されたワークスペースから作成したクリーンルームは、このインテグレーションで動作しない可能性があります。
 :::
+
+クリーンルームのコラボレーターは、作成後に変更できません。クリーンルームでは、自身のコラボレーターのエイリアスを `creator`、UID2 のコラボレーターのエイリアスを `collaborator` にする必要があります。これらはデフォルト値です。クリーンルームの作成方法でエイリアスを設定できる場合は、必ずこれらの値に設定してください。
 
 ### Send sharing identifier to UID2 contact
 
@@ -141,6 +147,8 @@ Databricks Clean Rooms の `identity_map_v3` [ノートブック](https://docs.d
 
 | Column Name | Data Type | Description |
 | :--- | :--- | :--- |
+| `INPUT` | string | 入力テーブルまたはビューの `INPUT` カラムからコピーされた元の DII。 |
+| `INPUT_TYPE` | string | 入力テーブルまたはビューの `INPUT_TYPE` カラムからコピーされた DII の型。 |
 | `UID` | string | 値は以下のいずれかです。<ul><li>**DII が正常にマッピングされた場合**: DII に関連付けられた UID2。</li><li>**それ以外の場合**: `NULL`。</li></ul> |
 | `PREV_UID` | string | 値は以下のいずれかです。<ul><li>**DII が正常にマッピングされ、現在の raw UID2 が過去 90 日以内にローテーションされた場合**: 以前の raw UID2。</li><li>**それ以外の場合**: `NULL`。</li></ul> |
 | `REFRESH_FROM` | timestamp | 値は以下のいずれかです。<ul><li>**DII が正常にマッピングされた場合**: この UID2 をリフレッシュすべき日時を示すタイムスタンプ。</li><li>**それ以外の場合**: `NULL`。</li></ul> |
