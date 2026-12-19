@@ -422,6 +422,10 @@ Placeholder values are defined in the following table.
 | `{OPERATOR_IMAGE}` | The Docker image URL for the UID2 Private Operator for GCP, used in configuration.<br/>This can be found in the `terraform.tfvars` file in the GCP download file (see [Operator version](#operator-version)). |
 | `{OPERATOR_KEY_SECRET_FULL_NAME}` | The full name that you specified for the Operator Key secret (see [Create secret for the operator key in Secret Manager](#create-secret-for-the-operator-key-in-secret-manager)), including the path, in the format `projects/<project_id>/secrets/<secret_id>/versions/<version>`. For example: `projects/111111111111/secrets/uid2-operator-operator-key-secret-integ/versions/1`. |
 
+:::note
+Operator versions released before mid-January 2027 also require `tee-env-CORE_BASE_URL` and `tee-env-OPTOUT_BASE_URL` in the `--metadata` value: `https://core-integ.uidapi.com` and `https://optout-integ.uidapi.com` for integration, or `https://core-prod.uidapi.com` and `https://optout-prod.uidapi.com` for production. Later versions use the URLs built into the image, so don't set these variables. Also don't set `tee-env-DEBUG_MODE` or `tee-env-SKIP_VALIDATIONS`. In production, attestation fails if `DEBUG_MODE` or `SKIP_VALIDATIONS` is set to any value, or if a URL variable is set to anything other than the production value shown here.
+:::
+
 ##### Sample deployment script&#8212;integ
 
 The following example of the deployment script for the integration environment uses some placeholder values.
@@ -437,7 +441,7 @@ $ gcloud compute instances create {INSTANCE_NAME} \
   --image-project confidential-space-images \
   --image-family confidential-space \
   --service-account {SERVICE_ACCOUNT} \
-  --metadata ^~^tee-image-reference={OPERATOR_IMAGE}~tee-container-log-redirect=true~tee-restart-policy=Never~tee-env-DEPLOYMENT_ENVIRONMENT=integ~tee-env-API_TOKEN_SECRET_NAME={OPERATOR_KEY_SECRET_FULL_NAME}~tee-env-CORE_BASE_URL=https://core-integ.uidapi.com~tee-env-OPTOUT_BASE_URL=https://optout-integ.uidapi.com
+  --metadata ^~^tee-image-reference={OPERATOR_IMAGE}~tee-container-log-redirect=true~tee-restart-policy=Never~tee-env-DEPLOYMENT_ENVIRONMENT=integ~tee-env-API_TOKEN_SECRET_NAME={OPERATOR_KEY_SECRET_FULL_NAME}
 ```
 
 ##### Sample deployment script&#8212;prod
@@ -459,7 +463,7 @@ $ gcloud compute instances create {INSTANCE_NAME} \
   --image-project confidential-space-images \
   --image-family confidential-space \
   --service-account {SERVICE_ACCOUNT} \
-  --metadata ^~^tee-image-reference={OPERATOR_IMAGE}~tee-container-log-redirect=true~tee-restart-policy=Never~tee-env-DEPLOYMENT_ENVIRONMENT=prod~tee-env-API_TOKEN_SECRET_NAME={OPERATOR_KEY_SECRET_FULL_NAME}~tee-env-CORE_BASE_URL=https://core-prod.uidapi.com~tee-env-OPTOUT_BASE_URL=https://optout-prod.uidapi.com
+  --metadata ^~^tee-image-reference={OPERATOR_IMAGE}~tee-container-log-redirect=true~tee-restart-policy=Never~tee-env-DEPLOYMENT_ENVIRONMENT=prod~tee-env-API_TOKEN_SECRET_NAME={OPERATOR_KEY_SECRET_FULL_NAME}
 ```
 
 #### Run the script
@@ -532,6 +536,8 @@ If you previously deployed the Private Operator for GCP using the Terraform temp
 ### Upgrading&#8212;gcloud CLI
 
 If you deployed using the gcloud CLI, you must manually bring up new instances that use the new `{OPERATOR_IMAGE}` and then shut down old instances.
+
+When you upgrade from a version released before mid-January 2027 to a later version, remove `tee-env-CORE_BASE_URL`, `tee-env-OPTOUT_BASE_URL`, and, if you set them, `tee-env-DEBUG_MODE` and `tee-env-SKIP_VALIDATIONS` from the `--metadata` value. For details, see [Placeholder values and definitions](#placeholder-values-and-definitions).
 
 If you previously set up a load balancer manually, you'll also need to update the mapping for the load balancer.
 
