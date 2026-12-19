@@ -8,4 +8,3 @@ build
 /*.d.ts
 static
 .docusaurus
-src/pages/request-access.tsx

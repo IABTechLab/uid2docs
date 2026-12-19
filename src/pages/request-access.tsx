@@ -1,4 +1,3 @@
-//TS and Marketo is not a good time so ignoring in eslint
 import React from "react";
 import { translate } from "@docusaurus/Translate";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
