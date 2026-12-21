@@ -15,7 +15,7 @@ import SnptPreparingEmailsAndPhoneNumbers from '../snippets/_snpt-preparing-emai
 [Snowflake](https://www.snowflake.com/) is a cloud data warehousing solution, where you as a partner can store your data and integrate with the UID2 framework. Using Snowflake, UID2 enables you to securely share consumer identifier data without exposing sensitive <Link href="../ref-info/glossary-uid#gl-dii">directly identifying information (DII)</Link>. Even though you have the option to query the Operator Web Services directly for the consumer identifier data, the Snowflake UID2 integration offers a more seamless experience.
 
 :::important
-This document is for those using the latest [Snowflake marketplace listing](#snowflake-marketplace-listing). Earlier function versions are no longer supported as of December 31, 2026. To migrate, see [Changes from previous version](#changes-from-previous-version) and [Migration guide](#migration-guide).
+This document is for those using the latest [Snowflake marketplace listing](#snowflake-marketplace-listing). Earlier versions of the UID2 Snowflake functions are no longer supported as of December 31, 2026. To migrate, see [Changes from previous version](#changes-from-previous-version) and [Migration guide](#migration-guide).
 :::
 
 ## Snowflake marketplace listing
@@ -122,7 +122,7 @@ You can map DII to UID2s by using the following function:
 
 - `FN_T_IDENTITY_MAP_V3` (for details, see [Map DII](#map-dii))
 
-The earlier function, `FN_T_IDENTITY_MAP`, is no longer supported as of December 31, 2026. For help migrating to `FN_T_IDENTITY_MAP_V3`, see the [Migration guide](#migration-guide).The earlier function, `FN_T_IDENTITY_MAP`, is no longer supported as of December 31, 2026. For help migrating to `FN_T_IDENTITY_MAP_V3`, see the [Migration guide](#migration-guide).
+The earlier function, `FN_T_IDENTITY_MAP`, is no longer supported as of December 31, 2026. For help migrating to `FN_T_IDENTITY_MAP_V3`, see the [Migration guide](#migration-guide).
 
 To identify the UID2s that you must regenerate, monitor the `REFRESH_FROM` timestamps returned by the `FN_T_IDENTITY_MAP_V3` function. For details, see [Monitor raw UID2 refresh and regenerate raw UID2s](#monitor-raw-uid2-refresh-and-regenerate-raw-uid2s).
 
@@ -635,7 +635,7 @@ To help prevent UID2 tokens from expiring, decrypt the UID2 tokens as soon as th
 This section provides information to help you upgrade from the previous version to the new UID2 Snowflake functionality with v3 functions.
 
 :::note
-If you're upgrading from a version earlier than February 2025, contact your UID2 representative for migration help. If you're upgrading from a version earlier than February 2025, contact your UID2 representative for migration help.
+If you're upgrading from a version earlier than February 2025, contact your UID2 representative for migration help. 
 :::
 
 ### Changing existing code

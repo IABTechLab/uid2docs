@@ -108,7 +108,7 @@ Endpoint | Deprecation Date |
 As of December 31, 2026, this function and view are no longer supported.
 :::
 
-`FN_T_IDENTITY_MAP_V3` replaces the `FN_T_IDENTITY_MAP` function and includes the additional advantages listed in [Changes from previous version](../guides/integration-snowflake.md#changes-from-previous-version). With `FN_T_IDENTITY_MAP_V3`, the `SALT_BUCKETS` view is no longer needed for refresh management.
+The `FN_T_IDENTITY_MAP_V3` function replaces the `FN_T_IDENTITY_MAP` function and includes the additional advantages listed in [Changes from previous version](../guides/integration-snowflake.md#changes-from-previous-version). With `FN_T_IDENTITY_MAP_V3`, the `SALT_BUCKETS` view is no longer needed for refresh management.
 
 The following table shows the Snowflake function and view that are no longer supported.
 

@@ -6,9 +6,9 @@ hide_table_of_contents: false
 
 import Link from '@docusaurus/Link';
 
-export const Deprecated3100 = () => (
-  <span className='pill'>Deprecated. Use version 3.</span>
-);
+:::important
+This version of this endpoint is deprecated. For migration guidance, see [Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap). For deprecation information, see [Deprecation schedule: Endpoint versions](../ref-info/deprecation-schedule.md#endpoint-versions).
+:::
 
 # POST /v2/identity/map
 
@@ -21,10 +21,6 @@ For details about the UID2 opt-out workflow and how users can opt out, see [User
 ## Version
 
 This documentation for version 2 of this endpoint is now deprecated. For the latest version, v3, see [POST /v3/identity/map](post-identity-map.md).
-
-:::important
-This version of this endpoint is deprecated. For migration guidance, see [Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap). For deprecation information, see [Deprecation schedule: Endpoint versions](../ref-info/deprecation-schedule.md#endpoint-versions).
-:::
 
 ## Batch size and request parallelization requirements
 
