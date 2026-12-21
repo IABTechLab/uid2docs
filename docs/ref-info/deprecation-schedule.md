@@ -88,14 +88,14 @@ The latest ZIP file is linked in the Release Notes column in the following table
 ## Endpoint versions
 
 :::important
-After the deprecation date, these endpoints are no longer supported.
+As of December 31, 2026, these endpoints are no longer supported.
 :::
 
-Version 2 of the `POST /identity/map` endpoint has been superseded by version 3, which includes the additional advantages listed in [Version 3 improvements](../endpoints/post-identity-map.md#version-3-improvements).
+Version 2 of the `POST /identity/map` endpoint is no longer supported. Use version 3. For details, see [Version 3 improvements](../endpoints/post-identity-map.md#version-3-improvements).
 
 With version 3 of the `POST /identity/map` endpoint, the `POST /identity/buckets` endpoint is no longer used at all.
 
-The following table shows the deprecation schedule for the v2 endpoints.
+The following table shows the v2 endpoints that are no longer supported.
 
 Endpoint | Deprecation Date | 
 | ------- | ------ |
@@ -105,12 +105,12 @@ Endpoint | Deprecation Date |
 ## Snowflake function versions
 
 :::important
-After the deprecation date, this function and view are no longer supported.
+As of December 31, 2026, this function and view are no longer supported.
 :::
 
-`FN_T_IDENTITY_MAP_V3` supersedes the `FN_T_IDENTITY_MAP` function and includes the additional advantages listed in [Changes from previous version](../guides/integration-snowflake.md#changes-from-previous-version). With `FN_T_IDENTITY_MAP_V3`, the `SALT_BUCKETS` view is no longer needed for refresh management.
+`FN_T_IDENTITY_MAP_V3` replaces the `FN_T_IDENTITY_MAP` function and includes the additional advantages listed in [Changes from previous version](../guides/integration-snowflake.md#changes-from-previous-version). With `FN_T_IDENTITY_MAP_V3`, the `SALT_BUCKETS` view is no longer needed for refresh management.
 
-The following table shows the deprecation schedule for the Snowflake functions and views used with the previous identity mapping function.
+The following table shows the Snowflake function and view that are no longer supported.
 
 Function/View | Deprecation Date |
 | ------- | ------ |

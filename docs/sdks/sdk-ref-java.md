@@ -299,7 +299,7 @@ If you're using server-side integration (see [Publisher integration guide, serve
 
 The following instructions provide an example of how to map DII to raw UID2s using the latest version of the `POST /identity/map` endpoint.
 
-For the earlier version, see [Previous SDK version (using POST /v2/identity/map)](#previous-sdk-version-using-post-v2identitymap). For migration steps to the latest version, see [Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap).
+For migration steps to the latest version, see [Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap).
 
 1. Create an IdentityMapV3Client as an instance variable:
    ```java
@@ -484,44 +484,6 @@ The following changes are **optional** but allow you to take advantage of new v3
    
    // Or continue using string reasons if preferred
    String rawReason = unmapped.getRawReason();
-   ```
-
-## Previous SDK version (using POST /v2/identity/map)
-
-:::note
-An earlier version of the SDK for Java, which references the `POST /identity/map` v2 endpoint is also available, for backwards compatibility. Migrate to the current SDK for improved performance, multi-identity type support, and better UID rotation management. New integrations should not use this version. 
-For details, see [Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap).
-:::
-
-To use the earlier version, follow these instructions.
-
-1. Create an instance of IdentityMapClient as an instance variable.
-   ```java
-   final private IdentityMapClient identityMapClient = new IdentityMapClient(UID2_BASE_URL, UID2_API_KEY, UID2_SECRET_KEY);
-   ```
-
-2. Call a function that takes email addresses or phone numbers as input and generates an IdentityMapResponse object. The following example uses email addresses:
-   ```java
-   IdentityMapResponse identityMapResponse = identityMapClient.generateIdentityMap(IdentityMapInput.fromEmails(Arrays.asList("email1@example.com", "email2@example.com")));
-   ```
-
-   >**Note:** The SDK hashes input values before sending them. This ensures that raw email addresses and phone numbers do not leave your server.
-
-3. Retrieve the mapped and unmapped results as follows:
-   ```java
-   Map<String, IdentityMapResponse.MappedIdentity> mappedIdentities = identityMapResponse.getMappedIdentities();
-   Map<String, IdentityMapResponse.UnmappedIdentity> unmappedIdentities = identityMapResponse.getUnmappedIdentities();
-   ```
-
-4. Iterate through the mapped and unmapped results, or do a lookup. The following example does a lookup:
-   ```java
-   IdentityMapResponse.MappedIdentity mappedIdentity = mappedIdentities.get("email1@example.com");
-   if (mappedIdentity != null) {
-        String rawUid = mappedIdentity.getRawUid();
-   } else {
-        IdentityMapResponse.UnmappedIdentity unmappedIdentity = unmappedIdentities.get("email1@example.com");
-        String reason = unmappedIdentity.getReason();
-   }
    ```
 
 ## Usage for DSPs
