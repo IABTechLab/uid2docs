@@ -18,9 +18,7 @@ For details about the UID2 opt-out workflow and how users can opt out, see [User
 
 ## Version
 
-This documentation is for the latest version of this endpoint, version 3.
-
-The documentation of the deprecated version 2 of identity/map can be found [POST /v2/identity/map](ost-identity-map-v2.md).
+This documentation is for the latest version of this endpoint, version 3. The documentation for the deprecated version 2 of identity/map can be found at [POST /v2/identity/map](ost-identity-map-v2.md).
 
 ## Batch size and request parallelization requirements
 
