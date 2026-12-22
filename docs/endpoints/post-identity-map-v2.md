@@ -7,7 +7,7 @@ hide_table_of_contents: false
 import Link from '@docusaurus/Link';
 
 :::important
-This version of this endpoint is deprecated. For migration guidance, see [Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap). For deprecation information, see [Deprecation schedule: Endpoint versions](../ref-info/deprecation-schedule.md#endpoint-versions).
+This endpoint is no longer supported as of December 31, 2026. For migration guidance, see [Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap). For deprecation information, see [Deprecation schedule: Endpoint versions](../ref-info/deprecation-schedule.md#endpoint-versions).
 :::
 
 # POST /v2/identity/map

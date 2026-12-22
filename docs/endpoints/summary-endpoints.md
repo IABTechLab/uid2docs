@@ -35,11 +35,7 @@ The following endpoints are for retrieving and managing UID2 tokens (identity to
 
 ## Identity map
 
-The following endpoints are used by advertisers and third-party data providers. Publishers do not need to use these endpoints.
-
-### Latest identity map endpoint
-
-In the latest identity map integration, you only need to call one endpoint, `POST /v3/identity/map`.
+The following endpoint is used by advertisers and third-party data providers. Publishers do not need to use this endpoint.
 
 The latest identity map integration uses the following endpoint:
 
