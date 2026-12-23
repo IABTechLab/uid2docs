@@ -18,7 +18,7 @@ For details about the UID2 opt-out workflow and how users can opt out, see [User
 
 ## Version
 
-This documentation is for the latest version of this endpoint, version 3. The documentation for the deprecated version 2 of identity/map can be found at [POST /v2/identity/map](ost-identity-map-v2.md).
+This documentation is for the latest version of this endpoint, version 3. The documentation for the deprecated version 2 of identity/map can be found at [POST /v2/identity/map](post-identity-map-v2.md).
 
 ## Batch size and request parallelization requirements
 
@@ -212,7 +212,6 @@ If the `status` value is anything other than `success`, the `message` field prov
 The following sections provide general information and guidance for migrating to version 3 from earlier versions, including:
 
 - [Version 3 improvements](#version-3-improvements)
-- [Key differences between v2 and v3](#key-differences-between-v2-and-v3)
 - [Required changes](#required-changes)
 - [Additional resources](#additional-resources)
 
