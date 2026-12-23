@@ -18,9 +18,7 @@ UID2 のオプトアウト手順とユーザーがオプトアウトする方法
 
 ## Version
 
-このドキュメントは、エンドポイントの最新版であるバージョン 3 を対象としています。
-
-必要に応じて、以前のバージョンのドキュメントも利用可能です: [POST /v2/identity/map](post-identity-map-v2.md) を参照してください。
+このドキュメントは、エンドポイントの最新版であるバージョン 3 を対象としています。非推奨となったバージョン 2 の identity/map のドキュメントは、[POST /v2/identity/map](post-identity-map-v2.md) を参照してください。
 
 ## Batch size and request parallelization requirements
 
@@ -214,24 +212,12 @@ raw UID2 はリフレッシュタイムスタンプの前では変化しませ�
 以下のセクションでは、以前のバージョンからバージョン 3 への移行に関する一般的な情報とガイダンスを提供します:
 
 - [Version 3 improvements](#version-3-improvements)
-- [Key differences between v2 and v3](#key-differences-between-v2-and-v3)
 - [Required changes](#required-changes)
 - [Additional resources](#additional-resources)
 
 ### Version 3 improvements
 
 <SnptPOSTIdentityMapImprovements />
-
-### Key differences between v2 and v3
-
-以下の表は、バージョン間の主な違いを示しています。
-
-| Feature                                | v2 Implementation                                                                  | v3 Implementation                                       |
-| :------------------------------------- | :--------------------------------------------------------------------------------- | :------------------------------------------------------ |
-| 必要なエンドポイント                   | `/v2/identity/map` + `/v2/identity/buckets`                                        | `/v3/identity/map` のみ                                 |
-| リクエストごとのアイデンティティタイプ | 単一のアイデンティティタイプのみ                                                   | 複数のアイデンティティタイプ                            |
-| リフレッシュ管理                       | `/identity/buckets` エンドポイントを介してソルトバケットのローテーションをモニター | `refresh_from` タイムスタンプを過ぎたときに再マッピング |
-| 前の UID2 アクセス                     | 利用不可                                                                           | 90 日間利用可能                                         |
 
 ### Required changes
 

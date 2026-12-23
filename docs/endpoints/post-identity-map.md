@@ -18,9 +18,7 @@ For details about the UID2 opt-out workflow and how users can opt out, see [User
 
 ## Version
 
-This documentation is for the latest version of this endpoint, version 3.
-
-If needed, documentation is also available for the previous version: see [POST /v2/identity/map](post-identity-map-v2.md).
+This documentation is for the latest version of this endpoint, version 3. The documentation for the deprecated version 2 of identity/map can be found at [POST /v2/identity/map](post-identity-map-v2.md).
 
 ## Batch size and request parallelization requirements
 
@@ -214,24 +212,12 @@ If the `status` value is anything other than `success`, the `message` field prov
 The following sections provide general information and guidance for migrating to version 3 from earlier versions, including:
 
 - [Version 3 improvements](#version-3-improvements)
-- [Key differences between v2 and v3](#key-differences-between-v2-and-v3)
 - [Required changes](#required-changes)
 - [Additional resources](#additional-resources)
 
 ### Version 3 improvements
 
 <SnptPOSTIdentityMapImprovements />
-
-### Key differences between v2 and v3
-
-The following table shows key differences between the versions.
-
-| Feature                        | v2 implementation                           | v3 implementation                          |
-|:-------------------------------|:--------------------------------------------|:-------------------------------------------|
-| Endpoints required         | `/v2/identity/map` + `/v2/identity/buckets` | `/v3/identity/map` only                    |
-| Identity types per request | Single identity type only                   | Multiple identity types                    |
-| Refresh management         | Monitor salt bucket rotations via `/identity/buckets` endpoint              | Re-map when past `refresh_from` timestamps |
-| Previous UID2 access       | Not available                               | Available for 90 days        |
 
 ### Required changes
 

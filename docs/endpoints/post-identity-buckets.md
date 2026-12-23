@@ -7,17 +7,16 @@ displayed_sidebar: docs
 
 import Link from '@docusaurus/Link';
 
+:::important
+This endpoint is no longer supported as of December 31, 2026. `POST /v3/identity/map` does not need it; use the `refresh_from timestamps` instead. For migration guidance, see [Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap).
+:::
+
 # POST /identity/buckets
+
 
 Monitors rotated <Link href="../ref-info/glossary-uid#gl-salt-bucket">salt buckets</Link>.
 
 Used by: This endpoint is used mainly by advertisers and data providers. For details, see [Advertiser/data provider integration overview](../guides/integration-advertiser-dataprovider-overview.md).
-
-:::important
-If you're using the latest version (v3) of `POST /v3/identity/map`, you don't need to use `POST /identity/buckets` at all. You only need to use it if you're using the earlier version (v2) of `POST /v2/identity/map`.
-
-If you're using the v2 version, we recommend that you upgrade as soon as possible, to take advantage of improvements. For migration guidance, see [Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap).
-:::
 
 ## Request format
 

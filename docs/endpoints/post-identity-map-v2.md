@@ -6,6 +6,10 @@ hide_table_of_contents: false
 
 import Link from '@docusaurus/Link';
 
+:::important
+This endpoint is no longer supported as of December 31, 2026. For migration guidance, see [Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap). For deprecation information, see [Deprecation schedule: Endpoint versions](../ref-info/deprecation-schedule.md#endpoint-versions).
+:::
+
 # POST /v2/identity/map
 
 Maps multiple email addresses, phone numbers, or their respective hashes to their raw UID2s and <Link href="../ref-info/glossary-uid#gl-salt-bucket-id">salt bucket IDs</Link>. You can also use this endpoint to check for updates to opt-out information.
@@ -16,11 +20,7 @@ For details about the UID2 opt-out workflow and how users can opt out, see [User
 
 ## Version
 
-This documentation is for version 2 of this endpoint. For the latest version, v3, see [POST /v3/identity/map](post-identity-map.md).
-
-:::important
-This version of this endpoint is scheduled for deprecation. If you're using version 2, you must upgrade as soon as possible. For migration guidance, see [Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap). For deprecation information, see [Deprecation schedule: Endpoint versions](../ref-info/deprecation-schedule.md#endpoint-versions).
-:::
+This documentation for version 2 of this endpoint is now deprecated. For the latest version, v3, see [POST /v3/identity/map](post-identity-map.md).
 
 ## Batch size and request parallelization requirements
 
