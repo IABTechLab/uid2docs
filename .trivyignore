@@ -122,3 +122,7 @@ CVE-2026-137197
 # CVE-2026-137198 — cross-spawn (HIGH). Not vulnerable.
 # See: UID2-8521
 CVE-2026-137198
+
+# CVE-2026-93750 — http-cache-semantics (HIGH). Not vulnerable.
+# See: UID2-8669
+CVE-2026-93750 exp:2027-12-24
