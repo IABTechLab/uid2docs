@@ -47,10 +47,6 @@ At a high level, the steps for advertisers and data providers integrating with U
 
 6. [Monitor for opt-out status](#6-monitor-for-opt-out-status)
 
-:::note
-If your implementation uses a version of the [POST&nbsp;/identity/map](../endpoints/post-identity-map.md) endpoint earlier than version 3, see [Using POST /v2/identity/map](#using-post-v2identitymap). If you're using this version, we recommend you upgrade as soon as possible to take advantage of the enhancements.
-:::
-
 ## Summary of implementation options
 
 The following table shows the implementation options that are available for advertisers and data providers, for each of the high-level steps. Some steps are managed solely as part of your own custom implementation; some steps can be managed by one or more of the UID2 implementation options available. For details, click the link on each step.
@@ -150,74 +146,6 @@ There are two ways that you can check with the UID2 <Link href="../ref-info/glos
 - Check the opt-out status of raw UID2s using the [POST&nbsp;/optout/status](../endpoints/post-optout-status.md) endpoint.
 
 For details about the UID2 opt-out workflow and how users can opt out, see [User opt-out](../getting-started/gs-opt-out.md).
-
-## Using POST /v2/identity/map
-
-:::note
-The following information is relevant only to integration approaches that use an earlier version of the `POST /identity/map` endpoint, version 2, and is provided for reference only. New implementations should use the latest version: see [High-level steps](#high-level-steps).
-:::
-
-The key differences when using v2 of the Identity Map API are:
-
-- **Step 2**: Store salt bucket IDs instead of refresh timestamps
-- **Step 5**: Monitor for salt bucket rotations instead of using refresh timestamps
-
-All other steps (1, 3, 4, and 6) are the same as described in the v3 implementation: see [High-level steps](#high-level-steps).
-
-### Integration diagram (v2)
-
-The following diagram outlines the v2 integration flow. Note that the main differences are in Step 2 (storing salt bucket IDs) and Step 5 (monitoring salt bucket rotations).
-
-![Advertiser flow](images/advertiser-flow-overview-mermaid.png)
-
-<!-- diagram source: resource/advertiser-flow-overview-v2-mermaid.md.bak -->
-
-### Store raw UID2s and salt bucket IDs (v2)
-
-:::note
-This step replaces Step 2 in the v3 implementation.
-:::
-
-The response from Step 1 contains mapping information. We recommend that you store the following information returned in Step 1:
-
-- Cache the mapping between DII (`identifier`), raw UID2 (`advertising_id`), and salt bucket (`bucket_id`).
-- Store the timestamp for when you received the response data. Later, you can compare this timestamp with the `last_updated` timestamp returned in Step 5.
-
-### Monitor for salt bucket rotations for your stored raw UID2s (v2)
-
-:::note
-This step replaces Step 5 in the v3 implementation.
-:::
-
-A raw UID2 is an identifier for a user at a specific moment in time. The raw UID2 for a specific user changes roughly once per year, as a result of the <Link href="../ref-info/glossary-uid#gl-salt-bucket">salt bucket</Link> rotation.
-
-Even though each salt bucket is updated approximately once per year, individual bucket updates are spread over the year. Approximately 1/365th of all salt buckets are rotated daily. Based on this, we recommend checking salt bucket rotation regularly, on a cadence that aligns with your audience refreshes. For example, if you refresh weekly, check for salt bucket updates weekly.
-
-If the salt bucket has been rotated, regenerate the raw UID2. For details, see [Determine whether the salt bucket has been rotated](#determine-whether-the-salt-bucket-has-been-rotated-v2).
-
-For instructions for monitoring for salt bucket rotations, refer to one of the following:
-
-- Python SDK: [Monitor rotated salt buckets](../sdks/sdk-ref-python.md#monitor-rotated-salt-buckets).
-
-- Snowflake: [Monitor for salt bucket rotation and regenerate raw UID2s](integration-snowflake-previous.md#monitor-for-salt-bucket-rotation-and-regenerate-raw-uid2s).
-
-- HTTP endpoints: [Monitor for salt bucket rotations for your stored raw UID2s (v2)](integration-advertiser-dataprovider-endpoints.md#monitor-for-salt-bucket-rotations-for-your-stored-raw-uid2s-v2).
-
-:::note
-For AWS Entity Resolution, there is no way to do salt bucket monitoring. As an alternative, you could regenerate raw UID2s periodically using the AWS Entity Resolution service.
-:::
-
-##### Determine whether the salt bucket has been rotated (v2)
-
-To determine whether the salt bucket ID for a specific raw UID2 has changed, follow these steps.
-
-1. Compare these two values:
-
-  - The `last_updated` timestamp of each `bucket_id` returned as part of monitoring the salt bucket rotations (whatever option you choose).
-
-  - The timestamp of the raw UID2 generation of the same `bucket_id`, which was returned in Step 1 and stored in Step 2.
-
-1. If the `last_updated` timestamp is more recent than the timestamp you recorded earlier, the salt bucket has been rotated. As a result, you'll need to regenerate any raw UID2s associated with this `bucket_id`, following Step 1, [Generate raw UID2s from DII](#1-generate-raw-uid2s-from-dii).
 
 ## FAQs
 
