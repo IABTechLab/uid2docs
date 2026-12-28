@@ -88,14 +88,14 @@ The latest ZIP file is linked in the Release Notes column in the following table
 ## Endpoint versions
 
 :::important
-廃止日以降、これらのエンドポイントはサポートされなくなります。
+2026 年 12 月 31 日以降、これらのエンドポイントはサポートされません。
 :::
 
-`POST /identity/map` エンドポイントのバージョン 2 は、バージョン 3 に置き換えられました。バージョン 3 では、[Version 3 improvements](../endpoints/post-identity-map.md#version-3-improvements)で説明されている追加の利点が含まれています。
+`POST /identity/map` エンドポイントのバージョン 2 はサポートされなくなりました。バージョン 3 を使用してください。詳細は、[Version 3 improvements](../endpoints/post-identity-map.md#version-3-improvements) を参照してください。
 
 `POST /identity/map` エンドポイントのバージョン 3 では、`POST /identity/buckets` エンドポイントは完全に使用されなくなりました。
 
-以下の表は、v2 エンドポイントの廃止スケジュールを示しています。
+以下の表は、サポートされなくなった v2 エンドポイントを示しています。
 
 Endpoint | Deprecation Date | 
 | ------- | ------ |
@@ -105,12 +105,12 @@ Endpoint | Deprecation Date |
 ## Snowflake function versions
 
 :::important
-廃止日以降、この関数とビューはサポートされなくなります。
+2026 年 12 月 31 日以降、この関数とビューはサポートされません。
 :::
 
-`FN_T_IDENTITY_MAP_V3` は `FN_T_IDENTITY_MAP` 関数に代わるもので、[Changes from previous version](../guides/integration-snowflake.md#changes-from-previous-version) で説明されている追加の利点が含まれています。`FN_T_IDENTITY_MAP_V3` では、リフレッシュ管理のために `SALT_BUCKETS` ビューを使用する必要がなくなりました。
+`FN_T_IDENTITY_MAP_V3` 関数は `FN_T_IDENTITY_MAP` 関数に代わるもので、[Changes from previous version](../guides/integration-snowflake.md#changes-from-previous-version) で説明されている追加の利点が含まれています。`FN_T_IDENTITY_MAP_V3` では、リフレッシュ管理のために `SALT_BUCKETS` ビューを使用する必要がなくなりました。
 
-以下の表は、以前の ID マッピング関数で使用される Snowflake 関数とビューの廃止スケジュールを示しています。
+以下の表は、サポートされなくなった Snowflake 関数とビューを示しています。
 
 Function/View | Deprecation Date |
 | ------- | ------ |

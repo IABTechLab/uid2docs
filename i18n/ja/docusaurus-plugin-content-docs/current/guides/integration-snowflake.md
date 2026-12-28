@@ -15,7 +15,7 @@ import SnptPreparingEmailsAndPhoneNumbers from '../snippets/_snpt-preparing-emai
 [Snowflake](https://www.snowflake.com/) は、パートナーがデータを保存し、UID2 フレームワークとインテグレーションできるクラウドデータウェアハウジングソリューションです。Snowflake を使用することで、UID2 は、機密性の高い <Link href="../ref-info/glossary-uid#gl-dii">直接識別情報 (DII)</Link> を公開することなく、消費者識別子データを安全に共有できます。Operator Web Service を直接クエリして消費者識別子データを取得するオプションもありますが、Snowflake UID2 インテグレーションはよりシームレスなエクスペリエンスを提供します。
 
 :::important
-このドキュメントは、最新の [Snowflake marketplace listing](#snowflake-marketplace-listing) を使用している方を対象としています。以前のバージョンを使用している場合は、[Snowflake integration guide (pre-July 2025)](integration-snowflake-previous.md) を参照してください。以前の実装を使用している場合は、更新と強化を利用するために新しいバージョンへの移行を推奨します。詳細は、[Changes from previous version](#changes-from-previous-version) を参照してください。移行情報は、[Migration guide](#migration-guide) を参照してください。
+このドキュメントは、最新の [Snowflake marketplace listing](#snowflake-marketplace-listing) を使用している方を対象としています。以前のバージョンの UID2 Snowflake 関数は、2026 年 12 月 31 日以降サポートされません。移行するには、[Changes from previous version](#changes-from-previous-version) と [Migration guide](#migration-guide) を参照してください。
 :::
 
 ## Snowflake marketplace listing
@@ -46,14 +46,14 @@ import SnptPreparingEmailsAndPhoneNumbers from '../snippets/_snpt-preparing-emai
 2025 年 7 月の UID2 Snowflake Marketplace インテグレーションの更新では、UID2 のリフレッシュ管理を簡素化し、ローテーション後 90 日間の以前の raw UID2 にアクセスできる新しい ID マッピング関数が導入されました。
 
 :::note
-これらの変更は、コードインテグレーションが 2025 年 7 月以前に公開された Snowflake 関数のバージョンを使用していることを前提としています: [Snowflake integration guide (pre-July 2025)](integration-snowflake-previous.md) を参照してください。このバージョンへの移行の詳細は、[Migration guide](#migration-guide) を参照してください。
+これらの変更は、コードインテグレーションが 2025 年 7 月以前に公開された Snowflake 関数のバージョンを使用していることを前提としています。このバージョンへの移行の詳細は、[Migration guide](#migration-guide) を参照してください。
 :::
 
 以下の表は、旧バージョンと新バージョンの ID マッピング関数の違いを示しています。
 
 | Function | Version | Return Fields | Key Differences | Comments |
 | :-- | :-- | :-- | :-- | :-- |
-| `FN_T_IDENTITY_MAP` | 以前のバージョン | `UID`, `BUCKET_ID`, `UNMAPPED` | 基本的な ID マッピングとソルトバケットの追跡 | ソルトバケット監視を使用したレガシー関数。詳細は、[Snowflake integration guide (pre-July 2025)](integration-snowflake-previous.md) を参照してください。|
+| `FN_T_IDENTITY_MAP` | 以前のバージョン | `UID`, `BUCKET_ID`, `UNMAPPED` | 基本的な ID マッピングとソルトバケットの追跡 | リフレッシュ管理にソルトバケット監視を使用するレガシー関数。2026 年 12 月 31 日以降サポートされません。|
 | `FN_T_IDENTITY_MAP_V3` | 現在 | `UID`, `PREV_UID`, `REFRESH_FROM`, `UNMAPPED` | 強化された以前の UID2 アクセスとリフレッシュタイムスタンプ | ローテーション後 90 日間の以前の UID2 を返し、ソルトバケット監視の代わりにリフレッシュタイムスタンプを使用します。詳細は、[Map DII](#map-dii) を参照してください。|
 
 ### Key benefits
@@ -122,13 +122,7 @@ DII を UID2 にマッピングするには、以下の関数を使用します:
 
 - `FN_T_IDENTITY_MAP_V3` (詳細は[Map DII](#map-dii)を参照してください)
 
-以下の関数は `FN_T_IDENTITY_MAP_V3` に置き換えられ、非推奨となっています。以前の Snowflake バージョンを使用している場合は引き続き使用できますが、できるだけ早くアップグレードすることをお勧めします（詳細は [Snowflake integration guide (pre-July 2025)](integration-snowflake-previous.md) を参照してください）:
-
-- `FN_T_IDENTITY_MAP` (deprecated)
-
-:::note
-非推奨の関数を使用していて、新しい関数への移行についてのヘルプが必要な場合は、[Migration guide](#migration-guide)を参照してください。
-:::
+以前の関数 `FN_T_IDENTITY_MAP` は、2026 年 12 月 31 日以降サポートされません。`FN_T_IDENTITY_MAP_V3` への移行については、[Migration guide](#migration-guide) を参照してください。
 
 再生成が必要な UID2 を特定するには、`FN_T_IDENTITY_MAP_V3` 関数から返される `REFRESH_FROM` タイムスタンプを監視します。詳細は [Monitor raw UID2 refresh and regenerate raw UID2s](#monitor-raw-uid2-refresh-and-regenerate-raw-uid2s) を参照してください。
 
@@ -641,7 +635,7 @@ UID2 Token が共有中に期限切れにならないようにするために、
 このセクションでは、以前のバージョンから新しい UID2 Snowflake v3 機能にアップグレードするための情報を提供します。
 
 :::note
-2025 年 2 月以前のバージョンからアップグレードする場合は、以前のバージョンのドキュメントの [Migration guide](integration-snowflake-previous.md#migration-guide) を参照してください。
+2025 年 2 月以前のバージョンからアップグレードする場合は、移行について UID2 担当者にお問い合わせください。
 :::
 
 ### Changing existing code
@@ -650,7 +644,7 @@ UID2 Token が共有中に期限切れにならないようにするために、
 
 #### Example for mapping unhashed emails
 
-Before:
+Before (サポート終了):
 
 ```sql
 select UID, BUCKET_ID, UNMAPPED from table({DATABASE_NAME}.{SCHEMA_NAME}.FN_T_IDENTITY_MAP(EMAIL, 'email'));
@@ -664,7 +658,7 @@ select UID, PREV_UID, REFRESH_FROM, UNMAPPED from table({DATABASE_NAME}.{SCHEMA_
 
 #### Example for mapping unhashed phone numbers
 
-Before:
+Before (サポート終了):
 
 ```sql
 select UID, BUCKET_ID, UNMAPPED from table({DATABASE_NAME}.{SCHEMA_NAME}.FN_T_IDENTITY_MAP(PHONE_NUMBER, 'phone'));

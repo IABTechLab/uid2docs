@@ -47,10 +47,6 @@ UID2 とインテグレーションする広告主とデータプロバイダー
 
 6. [Monitor for opt-out status](#6-monitor-for-opt-out-status)
 
-:::note
-[POST&nbsp;/identity/map](../endpoints/post-identity-map.md) エンドポイントのバージョン 3 より前のバージョンを使用している場合は、[Using POST /v2/identity/map](#using-post-v2identitymap) を参照してください。このバージョンを使用している場合は、強化された機能を利用するためにできるだけ早くアップグレードすることを推奨します。
-:::
-
 ## Summary of implementation options
 
 以下の表は、広告主とデータプロバイダー向けの実装オプションを、各レベルのステップごとに示しています。一部のステップは、独自のカスタム実装の一部としてのみ管理されます。一部のステップは、利用可能な UID2 実装オプションの 1 つ以上によって管理できます。詳細は、各ステップのリンクをクリックしてください。
@@ -150,74 +146,6 @@ UID2 <Link href="../ref-info/glossary-uid#gl-operator-service">Operator Service<
 - [POST&nbsp;/optout/status](../endpoints/post-optout-status.md) エンドポイントを使用して raw UID2 のオプトアウトステータスを確認します。
 
 UID2 オプトアウトワークフローの詳細や、ユーザーがオプトアウトする方法は、[User opt-out](../getting-started/gs-opt-out.md) を参照してください。
-
-## Using POST /v2/identity/map
-
-:::note
-以下の情報は、`POST /identity/map` エンドポイントの以前のバージョン 2 を使用するインテグレーションアプローチにのみ関連し、参照用に提供されています。新しい実装では最新バージョンを使用する必要があります: [High-level steps](#high-level-steps) を参照してください。
-:::
-
-Identity Map API のバージョン 2 を使用する場合の主な違いは次のとおりです:
-
-- **Step 2**: ソルトバケット ID を保存する代わりにリフレッシュタイムスタンプを保存します
-- **Step 5**: ソルトバケットのローテーションを監視する代わりにリフレッシュタイムスタンプを使用します
-
-他のすべてのステップ (1, 3, 4, および 6) は、v3 実装で説明されているとおりです: [High-level steps](#high-level-steps) を参照してください。
-
-### Integration diagram (v2)
-
-以下の図は、v2 インテグレーションフローを概説しています。主な違いは、Step 2（ソルトバケット ID の保存）と Step 5（ソルトバケットのローテーションの監視）にあります。
-
-![Advertiser flow](images/advertiser-flow-overview-mermaid.png)
-
-<!-- diagram source: resource/advertiser-flow-overview-v2-mermaid.md.bak -->
-
-### Store raw UID2s and salt bucket IDs (v2)
-
-:::note
-このステップは、v3 実装の Step 2 を置き換えます。
-:::
-
-Step 1 のレスポンスには、マッピング情報が含まれています。Step 1 で返される以下の情報を保存することを推奨します:
-
-- DII (`identifier`) と raw UID2 (`advertising_id`) とソルトバケット (`bucket_id`) のマッピングを保存します。
-- レスポンスデータを受信したタイムスタンプを保存します。後で、このタイムスタンプを Step 5 で返される `last_updated` タイムスタンプと比較できます。
-
-### Monitor for salt bucket rotations for your stored raw UID2s (v2)
-
-:::note
-このステップは、v3 実装の Step 5 を置き換えます。
-:::
-
-raw UID2 は特定の時点でのユーザーの識別子です。特定のユーザーの raw UID2 は、<Link href="../ref-info/glossary-uid#gl-salt-bucket">ソルトバケット</Link>のローテーションの結果として、約 1 年に 1 回変更されます。
-
-各ソルトバケットは約 1 年に 1 回更新されますが、個々のバケットの更新は年間を通じて分散されます。おおよそ 365 分の 1 のソルトバケットが毎日ローテーションされます。これに基づいて、オーディエンスの更新に合わせて定期的にソルトバケットのローテーションを確認することを推奨します。たとえば、毎週更新する場合は、毎週ソルトバケットの更新を確認します。
-
-ソルトバケットがローテーションされた場合は、raw UID2 を再生成します。詳細は、[Determine whether the salt bucket has been rotated](#determine-whether-the-salt-bucket-has-been-rotated-v2) を参照してください。
-
-ソルトバケットのローテーションを監視する手順は、以下のいずれかを参照してください:
-
-- Python SDK: [Monitor rotated salt buckets](../sdks/sdk-ref-python.md#monitor-rotated-salt-buckets)
-
-- Snowflake: [Monitor for salt bucket rotation and regenerate raw UID2s](integration-snowflake-previous.md#monitor-for-salt-bucket-rotation-and-regenerate-raw-uid2s)
-
-- HTTP endpoints: [Monitor for salt bucket rotations for your stored raw UID2s (v2)](integration-advertiser-dataprovider-endpoints.md#monitor-for-salt-bucket-rotations-for-your-stored-raw-uid2s-v2)
-
-:::note
-AWS Entity Resolution では、ソルトバケットの監視を行う方法はありません。代わりに、AWS Entity Resolution サービスを使用して定期的に raw UID2 を再生成することができます。
-:::
-
-##### Determine whether the salt bucket has been rotated (v2)
-
-特定の raw UID2 のソルトバケット ID が変更されたかどうかを判断するには、次の手順に従います。
-
-1. 2 つの値を比較します:
-
-  - ソルトバケットのローテーションを監視する際に返される各 `bucket_id` の `last_updated` タイムスタンプ。
-
-  - 同じ `bucket_id` の raw UID2 生成のタイムスタンプ。これは Step 1 で返され、Step 2 で保存したものです。
-
-1. `last_updated` タイムスタンプが、先ほど記録したタイムスタンプよりも新しい場合、ソルトバケットがローテーションされています。その結果、この `bucket_id` に関連付けられているすべての raw UID2 を、Step1 [Generate raw UID2s from DII](#1-generate-raw-uid2s-from-dii) に従って再生成する必要があります。
 
 ## FAQs
 

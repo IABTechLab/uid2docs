@@ -299,7 +299,7 @@ Server-Side Integration ([Publisher integration guide, server-side](../guides/in
 
 以下の手順は、最新バージョンの `POST /identity/map` エンドポイントを使用して DII を raw UID2 にマップする方法の例です。
 
-以前のバージョンを使用する場合は、[Previous SDK version (using POST /v2/identity/map)](#previous-sdk-version-using-post-v2identitymap) を参照してください。最新バージョンへの移行手順については、[Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap) を参照してください。
+最新バージョンへの移行手順については、[Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap) を参照してください。
 
 1. IdentityMapClient のインスタンスをインスタンス変数として作成します:
    ```java
@@ -484,44 +484,6 @@ import com.uid2.client.UnmappedIdentityReason;
    
    // Or continue using string reasons if preferred
    String rawReason = unmapped.getRawReason();
-   ```
-
-## Previous SDK version (using POST /v2/identity/map)
-
-:::note
-下位互換性のために、`POST /identity/map` v2 エンドポイントを参照する SDK for Java の以前のバージョンも利用可能です。パフォーマンスの向上、複数の ID タイプのサポート、UID ローテーション管理の改善のために、現在の SDK に移行してください。新しいインテグレーションではこのバージョンを使用しないでください。
-詳細は [Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap) を参照してください。
-:::
-
-以前のバージョンを使用するには、以下の手順に従ってください。
-
-1. IdentityMapClient のインスタンスをインスタンス変数として作成します:
-   ```java
-   final private IdentityMapClient identityMapClient = new IdentityMapClient(UID2_BASE_URL, UID2_API_KEY, UID2_SECRET_KEY);
-   ```
-
-2. メールアドレスまたは電話番号を入力として受け取り、IdentityMapResponse オブジェクトを生成する関数を呼び出します。以下の例ではメールアドレスを使用しています:
-   ```java
-   IdentityMapResponse identityMapResponse = identityMapClient.generateIdentityMap(IdentityMapInput.fromEmails(Arrays.asList("email1@example.com", "email2@example.com")));
-   ```
-
-   >**Note:** SDK は、送信する前に入力値をハッシュ化します。これにより、生のメールアドレスや電話番号がサーバーから出ることはありません。
-
-3. マッピングされた結果とマッピングされていない結果を次のように取得します:
-   ```java
-   Map<String, IdentityMapResponse.MappedIdentity> mappedIdentities = identityMapResponse.getMappedIdentities();
-   Map<String, IdentityMapResponse.UnmappedIdentity> unmappedIdentities = identityMapResponse.getUnmappedIdentities();
-   ```
-
-4. マッピングされた結果とマッピングされていない結果を反復処理するか、ルックアップを行います。次の例ではルックアップを行います:
-   ```java
-   IdentityMapResponse.MappedIdentity mappedIdentity = mappedIdentities.get("email1@example.com");
-   if (mappedIdentity != null) {
-        String rawUid = mappedIdentity.getRawUid();
-   } else {
-        IdentityMapResponse.UnmappedIdentity unmappedIdentity = unmappedIdentities.get("email1@example.com");
-        String reason = unmappedIdentity.getReason();
-   }
    ```
 
 ## Usage for DSPs

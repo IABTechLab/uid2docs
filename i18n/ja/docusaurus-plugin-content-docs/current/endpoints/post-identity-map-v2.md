@@ -6,6 +6,10 @@ hide_table_of_contents: false
 
 import Link from '@docusaurus/Link';
 
+:::important
+このエンドポイントは、2026 年 12 月 31 日以降サポートされません。移行ガイダンスは、[Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap) を参照してください。廃止に関する情報は、[Deprecation schedule: Endpoint versions](../ref-info/deprecation-schedule.md#endpoint-versions) を参照してください。
+:::
+
 # POST /v2/identity/map
 
 複数のメールアドレス、電話番号、またはそれぞれのハッシュを、raw UID2 と <Link href="../ref-info/glossary-uid#gl-salt-bucket-id">ソルトバケット ID</Link> にマッピングします。このエンドポイントを使用して、オプトアウト情報の更新をチェックすることもできます。
@@ -16,11 +20,7 @@ UID2 のオプトアウトワークフローとユーザーがオプトアウト
 
 ## Version
 
-このドキュメントは、このエンドポイントのバージョン 2 のものです。最新バージョン v3 の詳細は、[POST /v3/identity/map](post-identity-map.md) を参照してください。
-
-:::important
-このエンドポイントのこのバージョンは廃止予定です。バージョン 2 を使用している場合は、できるだけ早くアップグレードしてください。移行ガイダンスは、[Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap) を参照してください。廃止に関する情報は、[Deprecation schedule: Endpoint versions](../ref-info/deprecation-schedule.md#endpoint-versions) を参照してください。
-:::
+このエンドポイントのバージョン 2 に関するこのドキュメントは、現在は非推奨です。最新バージョン v3 の詳細は、[POST /v3/identity/map](post-identity-map.md) を参照してください。
 
 ## Batch size and request parallelization requirements
 

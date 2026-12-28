@@ -7,17 +7,16 @@ displayed_sidebar: docs
 
 import Link from '@docusaurus/Link';
 
+:::important
+このエンドポイントは、2026 年 12 月 31 日以降サポートされません。`POST /v3/identity/map` ではこのエンドポイントは不要です。代わりに `refresh_from` タイムスタンプを使用してください。移行ガイダンスは、[Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap) を参照してください。
+:::
+
 # POST /identity/buckets
+
 
 <Link href="../ref-info/glossary-uid#gl-salt-bucket">ソルトバケット</Link> のローテーションをモニターします。
 
 Used by: このエンドポイントは、主に広告主とデータプロバイダーによって使用されます。詳細は [Advertiser/data provider integration overview](../guides/integration-advertiser-dataprovider-overview.md) を参照してください。
-
-:::important
-最新バージョン (v3) の `POST /v3/identity/map` を使用している場合は、`POST /identity/buckets` を使用する必要はありません。以前のバージョン (v2) の `POST /v2/identity/map` を使用している場合にのみ必要です。
-
-v2 バージョンを使用している場合は、改善点を活用するためにできるだけ早くアップグレードすることをお勧めします。移行ガイダンスは、[Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap) を参照してください。
-:::
 
 ## Request format
 
