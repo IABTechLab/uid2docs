@@ -57,28 +57,18 @@ For your Google Ad Manager account to be eligible to receive encrypted UID2 toke
 For details, see [Share encrypted signals with bidders](https://support.google.com/admanager/answer/10488752) in the Google documentation, and then follow the steps in [Use a third-party signal provider](https://developers.google.com/interactive-media-ads/docs/sdks/html5/client-side/securesignals) to switch on UID2 as your signal provider.
 
 :::important
-When you're following the steps, in [Select allowed secure signals](https://support.google.com/admanager/answer/10488752#select-signals), under **Web Signal Deploy Option**, choose one of the following:
-
-- **Publisher deploy**: You add the UID2 secure signals script to your site. See [Load the UID2 secure signals script](#load-the-uid2-secure-signals-script).
-- **Prebid User ID Module**: Prebid.js sends the signals. See [Optional: Enable Secure Signals in Prebid.js](#optional-enable-secure-signals-in-prebidjs).
+When you're following the steps, in [Select allowed secure signals](https://support.google.com/admanager/answer/10488752#select-signals), under **Web Signal Deploy Option**, choose **Publisher deploy**, and then [add the UID2 secure signals script](#add-the-uid2-secure-signals-script) to your site. If you're using Prebid.js, see [Optional: Enable Secure Signals in Prebid.js](#optional-enable-secure-signals-in-prebidjs).
 :::
 
-### Load the UID2 secure signals script
+### Add the UID2 secure signals script
 
-If you chose **Publisher deploy**, add the following script to each page where you want to send UID2s to Google:
+If you chose **Publisher deploy**, add the following script to each page where you want to send UID2 tokens to Google:
 
 ```html
 <script src="https://cdn.prod.uidapi.com/uid2SecureSignal.js"></script>
 ```
 
-For testing in the integration environment, use `https://cdn.integ.uidapi.com/uid2SecureSignal.js` instead.
-
-The script gets the advertising token in one of two ways, depending on your [publisher integration option](#publisher-integration-options):
-
-- **SDK for JavaScript (client-side or client-server)**: Add the script to a page that uses the SDK. The script gets the token from the SDK when an identity is available.
-- **Server-side**: Define the `window.getUid2AdvertisingToken` function before the script loads. See [Server-side integration](#server-side-integration).
-
-For details about loading secure signals scripts, see [Secure signals](https://developers.google.com/interactive-media-ads/docs/sdks/html5/client-side/secure-signals) in the Google documentation.
+For a server-side integration, define the [`window.getUid2AdvertisingToken` function](#server-side-integration) before this script loads.
 
 ### Optional: Enable Secure Signals in Prebid.js
 
@@ -143,7 +133,7 @@ There are three integration options for Google Secure Signals publisher integrat
 
 ### Server-side integration
 
-So that it can share encrypted signals, the UID2 secure signals script must be able to make an asynchronous call to the `window.getUid2AdvertisingToken` function and, in response, receive `advertising_token` as a string. Define this function before you [load the script](#load-the-uid2-secure-signals-script); if the function doesn't exist when the script loads, the script doesn't send a token.
+So that it can share encrypted signals, the secure signals script must be able to make an asynchronous call to the `window.getUid2AdvertisingToken` function and, in response, receive `advertising_token` as a string.
 
 It's important to make sure that the identity token is fresh. For a server-side integration, we recommend making a call to the [POST&nbsp;/token/refresh](../endpoints/post-token-refresh.md) endpoint to get a fresh [advertising token](../endpoints/post-token-refresh.md#decrypted-json-response-format) from the JSON response.
 
@@ -165,7 +155,7 @@ A sample implementation is also available for server-side integration. See [Samp
 
 If you're using the SDK for JavaScript version 3.0.0 or later, the UID2 secure signals script uses the `getAdvertisingTokenAsync` function provided in the SDK to get the fresh advertising token, and then pushes the token to Google Ad Manager.
 
-This script is hosted on CDN. With **Publisher deploy**, you must [add it to your page](#load-the-uid2-secure-signals-script).
+This script is hosted on CDN.
 
 For details, see [Client-server integration guide for JavaScript](integration-javascript-client-server.md).
 
@@ -175,7 +165,7 @@ A sample implementation is also available for integration using the SDK for Java
 
 If you're using the SDK for JavaScript version 3.0.0 or later, the UID2 secure signals script uses the `getAdvertisingTokenAsync` function provided in the SDK to get the fresh advertising token, and then pushes the token to Google Ad Manager.
 
-This script is hosted on CDN. With **Publisher deploy**, you must [add it to your page](#load-the-uid2-secure-signals-script).
+This script is hosted on CDN.
 
 For details, see [Client-side integration guide for JavaScript](integration-javascript-client-side.md).
 
@@ -211,11 +201,8 @@ Here is some troubleshooting information that might help you in working with Goo
 
 #### I enabled Secure Signals within Google Ad Manager, but UID2s are not being passed through Google
 
-In some cases, after choosing Secure Signals within Google Ad Manager, successful UID2s were not being passed through Google because the participant had an incorrect **Web Signal Deploy Option** configuration.
+In some cases, after choosing Secure Signals within Google Ad Manager, successful UID2s were not being passed through Google because the participant had an incorrect **Web Signal Deployment Method** configuration.
 
-If your UID2s are not being passed through Google, check the **Web Signal Deploy Option** selected for UID2 in Google Ad Manager, and make sure your site matches it:
-
-- **Publisher deploy**: Your page must [load the UID2 secure signals script](#load-the-uid2-secure-signals-script).
-- **Prebid User ID Module**: Your Prebid.js configuration must include the settings in [Optional: Enable Secure Signals in Prebid.js](#optional-enable-secure-signals-in-prebidjs).
+If your UID2s are not being passed through Google, make sure that **Web Signal Deploy Option** is set to **Publisher deploy** or **Prebid User ID Module**, matching how your site sends signals. For **Publisher deploy**, also check that your page loads the [UID2 secure signals script](#add-the-uid2-secure-signals-script).
 
 For details, see the **Important** note in [Allow Secure Signals sharing](#allow-secure-signals-sharing).
