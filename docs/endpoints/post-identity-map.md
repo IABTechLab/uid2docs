@@ -207,6 +207,14 @@ If the `status` value is anything other than `success`, the `message` field prov
 429 responses do not include a JSON response body.
 :::
 
+## Migration from POST /v2/identity/map
+
+The following sections provide general information and guidance for migrating to version 3 from earlier versions, including:
+
+- [Version 3 improvements](#version-3-improvements)
+- [Required changes](#required-changes)
+- [Additional resources](#additional-resources)
+
 ### Version 3 improvements
 
 <SnptPOSTIdentityMapImprovements />
