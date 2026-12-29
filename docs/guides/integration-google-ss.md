@@ -123,7 +123,7 @@ There are three integration options for Google Secure Signals publisher integrat
 
 ### Server-side integration
 
-So that it can share encrypted signals, the hosted auto-loaded secure signals script must be able to make an asynchronous call to the `window.getUid2AdvertisingToken` function and, in response, receive `advertising_token` as a string.
+So that it can share encrypted signals, the secure signals script must be able to make an asynchronous call to the `window.getUid2AdvertisingToken` function and, in response, receive `advertising_token` as a string. Define this function before the script loads.
 
 It's important to make sure that the identity token is fresh. For a server-side integration, we recommend making a call to the [POST&nbsp;/token/refresh](../endpoints/post-token-refresh.md) endpoint to get a fresh [advertising token](../endpoints/post-token-refresh.md#decrypted-json-response-format) from the JSON response.
 
@@ -145,7 +145,7 @@ A sample implementation is also available for server-side integration. See [Samp
 
 If you're using the SDK for JavaScript version 3.0.0 or later, the UID2 secure signals script uses the `getAdvertisingTokenAsync` function provided in the SDK to get the fresh advertising token, and then pushes the token to Google Ad Manager.
 
-This script is hosted on CDN, and GPT automatically loads it with the secure signals feature. 
+This script is hosted on CDN.
 
 For details, see [Client-server integration guide for JavaScript](integration-javascript-client-server.md).
 
@@ -155,7 +155,7 @@ A sample implementation is also available for integration using the SDK for Java
 
 If you're using the SDK for JavaScript version 3.0.0 or later, the UID2 secure signals script uses the `getAdvertisingTokenAsync` function provided in the SDK to get the fresh advertising token, and then pushes the token to Google Ad Manager.
 
-This script is hosted on CDN, and GPT automatically loads it with the secure signals feature. 
+This script is hosted on CDN.
 
 For details, see [Client-side integration guide for JavaScript](integration-javascript-client-side.md).
 
