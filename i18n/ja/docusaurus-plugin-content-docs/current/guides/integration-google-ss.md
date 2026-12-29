@@ -57,7 +57,7 @@ Google Ad Manager アカウントで暗号化 UID2 Token を受け取るには�
 詳細は、Google ドキュメントの [Share encrypted signals with bidders](https://support.google.com/admanager/answer/10488752) を確認し、[Use a third-party signal provider](https://developers.google.com/interactive-media-ads/docs/sdks/html5/client-side/securesignals) の手順に従って、シグナルプロバイダーとして UID2 をオンに設定してください。
 
 :::important
-手順に従う際、[Select allowed secure signals](https://support.google.com/admanager/answer/10488752#select-signals) の **Web Signal Deploy Option** で **Google Deploy** を選択してください。Prebid.js を使用している場合は、[Optional: Enable Secure Signals in Prebid.js](#optional-enable-secure-signals-in-prebidjs) を参照してください。
+手順に従う際、[Select allowed secure signals](https://support.google.com/admanager/answer/10488752#select-signals) の **Web Signal Deploy Option** で **Publisher deploy** を選択し、UID2 セキュアシグナルスクリプトをサイトに追加してください: `<script src="https://cdn.prod.uidapi.com/uid2SecureSignal.js"></script>`。Prebid.js を使用している場合は、[Optional: Enable Secure Signals in Prebid.js](#optional-enable-secure-signals-in-prebidjs) を参照してください。
 :::
 
 ### Optional: Enable Secure Signals in Prebid.js
@@ -123,7 +123,7 @@ Google Secure Signals パブリッシャーインテグレーションには、U
 
 ### Server-side integration
 
-暗号化されたシグナルを共有できるように、ホストされ、自動ロードされたセキュアシグナルスクリプトは `window.getUid2AdvertisingToken` 関数を非同期に呼び出し、そのレスポンスとして `advertising_token` を文字列として受け取れるようにしなければなりません。
+暗号化されたシグナルを共有できるように、セキュアシグナルスクリプトは `window.getUid2AdvertisingToken` 関数を非同期に呼び出し、そのレスポンスとして `advertising_token` を文字列として受け取れるようにしなければなりません。次の例に示すように、この関数は、ページ上でセキュアシグナルスクリプトのタグより前に実行されるスクリプト内で定義してください。
 
 ID トークンがフレッシュであることを確認することが重要です。Server-Side のインテグレーションでは、[POST&nbsp;/token/refresh](../endpoints/post-token-refresh.md) というエンドポイントを呼び出し、JSON レスポンスから新しい [Advertising token](../endpoints/post-token-refresh.md#decrypted-json-response-format) を取得することが推奨されます。
 
@@ -145,7 +145,7 @@ Server Only インテグレーションのためのサンプルアプリケー�
 
 Javascript SDK Version 3.0.0 以降を使用している場合、UID2 セキュアシグナルスクリプトは、SDK で提供されている `getAdvertisingTokenAsync` 関数を使用して新しい Advertising Token を取得し、そのトークンを Google Ad Manager にプッシュします。
 
-このスクリプトは CDN でホストされており、GPT はセキュアシグナル機能で自動的にロードします。
+[Allow Secure Signals sharing](#allow-secure-signals-sharing) の説明に従って、このスクリプトをページに追加してください。
 
 詳細は、[Client-server integration guide for JavaScript](integration-javascript-client-server.md) を参照してください。
 
@@ -155,7 +155,7 @@ JavaScript SDK を使用したインテグレーションのためのサンプ�
 
 SDK for JavaScript バージョン 3.0.0 以降を使用している場合、UID2 セキュアシグナルスクリプトは、SDK で提供されている `getAdvertisingTokenAsync` 関数を使用して新しい Advertising Token を取得し、そのトークンを Google Ad Manager にプッシュします。
 
-このスクリプトは CDN でホストされており、GPT はセキュアシグナル機能で自動的にロードします。
+[Allow Secure Signals sharing](#allow-secure-signals-sharing) の説明に従って、このスクリプトをページに追加してください。
 
 詳しくは [Client-side integration guide for JavaScript](integration-javascript-client-side.md) を参照してください。
 
