@@ -7,7 +7,7 @@ hide_table_of_contents: false
 import Link from '@docusaurus/Link';
 
 :::important
-このエンドポイントは、2026 年 12 月 31 日以降サポートされません。移行ガイダンスは、[Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap) を参照してください。廃止に関する情報は、[Deprecation schedule: Endpoint versions](../ref-info/deprecation-schedule.md#endpoint-versions) を参照してください。
+このエンドポイントは、2026 年 12 月 31 日以降サポートされません。移行ガイダンスは、[Migration from POST /v2/identity/map](post-identity-map.md#migration-from-post-v2identitymap) を参照してください。廃止に関する情報は、[Endpoint versions](../ref-info/deprecation-schedule.md#endpoint-versions) を参照してください。
 :::
 
 # POST /v2/identity/map
