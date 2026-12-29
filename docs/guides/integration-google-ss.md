@@ -145,7 +145,7 @@ A sample implementation is also available for server-side integration. See [Samp
 
 If you're using the SDK for JavaScript version 3.0.0 or later, the UID2 secure signals script uses the `getAdvertisingTokenAsync` function provided in the SDK to get the fresh advertising token, and then pushes the token to Google Ad Manager.
 
-This script is hosted on CDN.
+Add this script to your page as described in [Allow Secure Signals sharing](#allow-secure-signals-sharing).
 
 For details, see [Client-server integration guide for JavaScript](integration-javascript-client-server.md).
 
@@ -155,7 +155,7 @@ A sample implementation is also available for integration using the SDK for Java
 
 If you're using the SDK for JavaScript version 3.0.0 or later, the UID2 secure signals script uses the `getAdvertisingTokenAsync` function provided in the SDK to get the fresh advertising token, and then pushes the token to Google Ad Manager.
 
-This script is hosted on CDN.
+Add this script to your page as described in [Allow Secure Signals sharing](#allow-secure-signals-sharing).
 
 For details, see [Client-side integration guide for JavaScript](integration-javascript-client-side.md).
 
