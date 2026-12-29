@@ -123,7 +123,7 @@ There are three integration options for Google Secure Signals publisher integrat
 
 ### Server-side integration
 
-So that it can share encrypted signals, the secure signals script must be able to make an asynchronous call to the `window.getUid2AdvertisingToken` function and, in response, receive `advertising_token` as a string. Define this function before the script loads.
+So that it can share encrypted signals, the secure signals script must be able to make an asynchronous call to the `window.getUid2AdvertisingToken` function and, in response, receive `advertising_token` as a string. Define this function in a script that runs before the secure signals script tag on your page, as shown in the following example.
 
 It's important to make sure that the identity token is fresh. For a server-side integration, we recommend making a call to the [POST&nbsp;/token/refresh](../endpoints/post-token-refresh.md) endpoint to get a fresh [advertising token](../endpoints/post-token-refresh.md#decrypted-json-response-format) from the JSON response.
 
