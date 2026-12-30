@@ -10,7 +10,7 @@ displayed_sidebar: docs
 import Link from '@docusaurus/Link';
 
 :::important
-This document is for earlier versions of the EUID Snowflake functions, which are no longer supported. To use the latest version, see Snowflake marketplace listing. For migration information, see [Migration guide](integration-snowflake.md#migration-guide)
+This document is for earlier versions of the UID2 Snowflake functions, which are no longer supported. To use the latest version, see Snowflake marketplace listing. For migration information, see [Migration guide](integration-snowflake.md#migration-guide)
 :::
 
 # Snowflake integration guide (pre-Feb 2025)
