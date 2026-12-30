@@ -15,7 +15,7 @@ import SnptPreparingEmailsAndPhoneNumbers from '../snippets/_snpt-preparing-emai
 [Snowflake](https://www.snowflake.com/) is a cloud data warehousing solution, where you as a partner can store your data and integrate with the UID2 framework. Using Snowflake, UID2 enables you to securely share consumer identifier data without exposing sensitive <Link href="../ref-info/glossary-uid#gl-dii">directly identifying information (DII)</Link>. Even though you have the option to query the Operator Web Services directly for the consumer identifier data, the Snowflake UID2 integration offers a more seamless experience.
 
 :::important
-This document is for those using the latest [Snowflake marketplace listing](#snowflake-marketplace-listing). If you're using an earlier version, see [Snowflake integration guide (pre-July 2025)](integration-snowflake-previous.md). If you're using the earlier implementation, we recommend that you migrate to the newer version to take advantage of the updates and enhancements: for details, see [Changes from previous version](#changes-from-previous-version). For migration information, see [Migration guide](#migration-guide).
+This document is for those using the latest [Snowflake marketplace listing](#snowflake-marketplace-listing). Earlier versions of the UID2 Snowflake functions are no longer supported as of December 31, 2026. To migrate, see [Changes from previous version](#changes-from-previous-version) and [Migration guide](#migration-guide).
 :::
 
 ## Snowflake marketplace listing
@@ -46,14 +46,14 @@ If you're a publisher who is sharing UID2 tokens in the <Link href="../ref-info/
 The July 2025 update to the UID2 Snowflake Marketplace integration introduces a new identity mapping function that simplifies UID2 refresh management and allows accessing previous raw UID2s for 90 days after rotation.
 
 :::note
-These changes assume that your code integration uses the version of Snowflake functions published before July 2025: see [Snowflake integration guide (pre-July 2025)](integration-snowflake-previous.md). For details on migrating to this version, see [Migration guide](#migration-guide).
+These changes assume that your code integration uses the version of Snowflake functions published before July 2025. For details on migrating to this version, see [Migration guide](#migration-guide).
 :::
 
 The following table shows the differences between the old and new identity mapping functions.
 
 | Function | Version | Return fields | Key differences | Comments |
 | :-- | :-- | :-- | :-- | :-- |
-| `FN_T_IDENTITY_MAP` | Previous | `UID`, `BUCKET_ID`, `UNMAPPED` | Basic identity mapping with salt bucket tracking | Legacy function using salt bucket monitoring for refresh management. For details, see [Snowflake integration guide (pre-July 2025)](integration-snowflake-previous.md).|
+| `FN_T_IDENTITY_MAP` | Previous | `UID`, `BUCKET_ID`, `UNMAPPED` | Basic identity mapping with salt bucket tracking | Legacy function using salt bucket monitoring for refresh management. No longer supported as of December 31, 2026.|
 | `FN_T_IDENTITY_MAP_V3` | Current | `UID`, `PREV_UID`, `REFRESH_FROM`, `UNMAPPED` | Enhanced with previous UID2 access and refresh timestamps | Returns previous UID2 for 90 days after rotation and uses refresh timestamps instead of salt bucket monitoring. For details, see [Map DII](#map-dii).|
 
 ### Key benefits
@@ -122,13 +122,7 @@ You can map DII to UID2s by using the following function:
 
 - `FN_T_IDENTITY_MAP_V3` (for details, see [Map DII](#map-dii))
 
-The following function is deprecated in favor of `FN_T_IDENTITY_MAP_V3`. You can still use it if you are on the previous Snowflake version (see [Snowflake integration guide (pre-July 2025)](integration-snowflake-previous.md)), but we recommend upgrading as soon as possible:
-
-- `FN_T_IDENTITY_MAP` (deprecated)
-
-:::note
-If you are using the deprecated function, and need help migrating to the newer function, see [Migration guide](#migration-guide).
-:::
+The earlier function, `FN_T_IDENTITY_MAP`, is no longer supported as of December 31, 2026. For help migrating to `FN_T_IDENTITY_MAP_V3`, see the [Migration guide](#migration-guide).
 
 To identify the UID2s that you must regenerate, monitor the `REFRESH_FROM` timestamps returned by the `FN_T_IDENTITY_MAP_V3` function. For details, see [Monitor raw UID2 refresh and regenerate raw UID2s](#monitor-raw-uid2-refresh-and-regenerate-raw-uid2s).
 
@@ -641,7 +635,7 @@ To help prevent UID2 tokens from expiring, decrypt the UID2 tokens as soon as th
 This section provides information to help you upgrade from the previous version to the new UID2 Snowflake functionality with v3 functions.
 
 :::note
-If you're upgrading from a version earlier than February 2025, see [Migration guide](integration-snowflake-previous.md#migration-guide) in the documentation for the previous version.
+If you're upgrading from a version earlier than February 2025, contact your UID2 representative for migration help. 
 :::
 
 ### Changing existing code
@@ -650,7 +644,7 @@ For a summary of changes, see [Changes from previous version](#changes-from-prev
 
 #### Example for mapping unhashed emails
 
-Before:
+Before (no longer supported):
 
 ```sql
 select UID, BUCKET_ID, UNMAPPED from table({DATABASE_NAME}.{SCHEMA_NAME}.FN_T_IDENTITY_MAP(EMAIL, 'email'));
@@ -664,7 +658,7 @@ select UID, PREV_UID, REFRESH_FROM, UNMAPPED from table({DATABASE_NAME}.{SCHEMA_
 
 #### Example for mapping unhashed phone numbers
 
-Before:
+Before (no longer supported):
 
 ```sql
 select UID, BUCKET_ID, UNMAPPED from table({DATABASE_NAME}.{SCHEMA_NAME}.FN_T_IDENTITY_MAP(PHONE_NUMBER, 'phone'));

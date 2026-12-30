@@ -224,8 +224,6 @@ If you're using server-side integration (see [Publisher integration guide, serve
 
 The following instructions provide an example of how to map DII to raw UID2s using the latest version of the `POST /identity/map` endpoint.
 
-For the earlier version, see [Previous version (POST /v2/identity/map)](#previous-version-post-v2identitymap). For migration steps to the latest version, see [Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap).
-
 :::note
 **Sending audience data to The Trade Desk?** If you onboard data, including first-party, third-party, offline conversions, or optouts from Python or Databricks, the `ttd-data` and `ttd-databricks` SDKs can convert emails and phone numbers to UID2s and send them to The Trade Desk in one call. You can use the UID2 public operator or your own private operator. For details, see [UID2 support in the Data API SDK](https://open.thetradedesk.com/advertiser/docsApp/GuidesAdvertiser/data/doc/DataAPISDK).
 :::
@@ -398,49 +396,6 @@ To update DII mapping from version 2 to version 3 of the `POST /identity/map` en
 
    # Alternatively, you can retrieve the reason as a string. Values match v2 unmapped values.
    raw_reason = unmapped.raw_reason
-   ```
-
-### Previous version (POST /v2/identity/map)
-
-:::note
-The v2 Identity Map SDK is an earlier version maintained for backwards compatibility. Migrate to the current SDK for improved performance, multi-identity type support, and better UID2 rotation management.
-
-New integrations should not use this version.
-
-For instructions, see [Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap).
-:::
-
-To map email addresses, phone numbers, or their respective hashes to their raw UID2s and salt bucket IDs, if you're using an earlier SDK version that uses `POST /identity/map` version 2, follow these steps.
-
-1. Create an instance of `IdentityMapClient` as an instance variable.
-   ```py
-   client = IdentityMapClient(base_url, api_key, client_secret)
-   ```
-
-2. Call a function that takes email addresses or phone numbers as input and generates an `IdentityMapResponse` object. The following example uses email addresses:
-   ```py
-   identity_map_response = client.generate_identity_map(IdentityMapInput.from_emails(["email1@example.com", "email2@example.com"]))
-   ```
-
-   :::note
-   The SDK hashes input values before sending them. This ensures that raw email addresses and phone numbers do not leave your server.
-   :::
-
-3. Retrieve the mapped and unmapped results as follows:
-   ```py
-   mapped_identities = identity_map_response.mapped_identities
-   unmapped_identities = identity_map_response.unmapped_identities
-    ```
-
-4. Iterate through the mapped and unmapped results, or do a lookup. The following example does a lookup:
-
-   ```py
-    mapped_identity = mapped_identities.get("email1@example.com")
-    if mapped_identity is not None:
-        raw_uid = mapped_identity.get_raw_uid()
-    else:
-        unmapped_identity = unmapped_identities.get("email1@example.com")
-        reason = unmapped_identity.get_reason()
    ```
 
 #### Monitor rotated salt buckets
