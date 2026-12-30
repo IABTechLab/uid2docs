@@ -20,13 +20,14 @@ module.exports = {
       sourceType: "module", // Allows for the use of imports
     },
   },
-  plugins: ["simple-import-sort"],
+  plugins: ["simple-import-sort", "import"],
   rules: {
     // Place to specify ESLint rules. Can be used to overwrite rules specified from the extended configs
     // e.g. "@typescript-eslint/explicit-function-return-type": "off",
     "@typescript-eslint/unbound-method": 0,
     "@typescript-eslint/no-explicit-any": 0,
     "no-void": 0,
+    "import/no-extraneous-dependencies": ["error", { devDependencies: false }],
     "import/named": 0,
     "import/prefer-default-export": 0,
     "@typescript-eslint/no-unsafe-assignment": 0,
@@ -35,7 +36,19 @@ module.exports = {
     "jsx-a11y/anchor-is-valid": 0,
     "no-console": ["error", { allow: ["warn", "error", "debug"] }],
   },
-  settings: {},
+  settings: {
+    "import/resolver": { typescript: true },
+  },
+  overrides: [
+    {
+      files: ["src/pages/request-access.tsx"],
+      // The embedded Marketo form exposes an untyped API.
+      rules: {
+        "@typescript-eslint/no-unsafe-call": "off",
+        "@typescript-eslint/no-unsafe-argument": "off",
+      },
+    },
+  ],
   ignorePatterns: [
     "test/**/*",
     ".prettierrc.js",
