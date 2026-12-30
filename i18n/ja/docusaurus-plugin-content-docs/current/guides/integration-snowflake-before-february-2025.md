@@ -9,6 +9,10 @@ displayed_sidebar: docs
 
 import Link from '@docusaurus/Link';
 
+:::important
+このドキュメントは、サポートが終了した以前のバージョンの UID2 Snowflake 関数を対象としています。最新バージョンを使用するには、Snowflake marketplace listing を参照してください。移行情報は、[Migration guide](integration-snowflake.md#migration-guide) を参照してください。
+:::
+
 # Snowflake integration guide (pre-Feb 2025)
 
 [Snowflake](https://www.snowflake.com/) は、クラウドデータウェアハウジングソリューションで、パートナーとしてデータを保存し、UID2 フレームワークとインテグレーションすることができます。Snowflake を使用することで、UID2 は、機密性の高い<Link href="../ref-info/glossary-uid#gl-dii">直接識別情報 (DII)</Link>を公開せずに、消費者識別子データを安全に共有できます。消費者識別子データを直接問い合わせる Operator Web Service があるにもかかわらず、Snowflake UID2 インテグレーションはよりシームレスなエクスペリエンスを提供します。

@@ -224,8 +224,6 @@ Server-Side インテグレーションを使用している場合 (詳細は [P
 
 以下の手順は、最新バージョンの `POST /identity/map` エンドポイントを使用して、DII を raw UID2 にマッピングする方法の例を示しています。
 
-以前のバージョンについては、[Previous version (POST /v2/identity/map)](#previous-version-post-v2identitymap) を参照してください。最新バージョンへの移行手順は、[Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap) を参照してください。
-
 :::note
 **オーディエンスデータを The Trade Desk に送信しますか?** Python または Databricks から、ファーストパーティ、サードパーティ、オフラインコンバージョン、またはオプトアウトを含むデータをオンボードする場合、`ttd-data` および `ttd-databricks` SDK は、メールアドレスと電話番号を UID2 に変換し、それらを 1 回の呼び出しで The Trade Desk に送信できます。UID2 の Public Operator または独自の Private Operator を使用できます。詳細については、[Data API SDK における UID2 のサポート](https://open.thetradedesk.com/advertiser/docsApp/GuidesAdvertiser/data/doc/DataAPISDK) を参照してください。
 :::
@@ -398,49 +396,6 @@ mixed_response = client.generate_identity_map(mixed_input)
 
    # Alternatively, you can retrieve the reason as a string. Values match v2 unmapped values.
    raw_reason = unmapped.raw_reason
-   ```
-
-### Previous version (POST /v2/identity/map)
-
-:::note
-v2 の Identity Map SDK は、後方互換性のために維持されている以前のバージョンです。パフォーマンスの向上、複数のアイデンティティタイプのサポート、および UID2 ローテーション管理の改善のために、現在の SDK に移行してください。
-
-新しいインテグレーションはこのバージョンを使用しないでください。
-
-手順は、[Migration from version using POST /v2/identity/map](#migration-from-version-using-post-v2identitymap) を参照してください。
-:::
-
-メールアドレス、電話番号、またはそれらのハッシュを raw UID2s およびソルトバケット ID にマッピングするには、`POST /identity/map` version 2 を使用している以前の SDK バージョンを使用している場合は、以下の手順に従ってください。
-
-1. `IdentityMapClient` のインスタンスをインスタンス変数として作成します。
-   ```py
-   client = IdentityMapClient(base_url, api_key, client_secret)
-   ```
-
-2. メールアドレスまたは電話番号を入力として受け取り、`IdentityMapResponse` オブジェクトを生成する関数を呼び出します。次の例ではメールアドレスを使用しています:
-   ```py
-   identity_map_response = client.generate_identity_map(IdentityMapInput.from_emails(["email1@example.com", "email2@example.com"]))
-   ```
-
-   :::note
-   SDK は、入力値を送信する前にハッシュ化します。これにより、生のメールアドレスや電話番号がサーバーから送信されないようになります。
-   :::
-
-3. マッピングされた結果とマッピングされていない結果を次のように取得します:
-   ```py
-   mapped_identities = identity_map_response.mapped_identities
-   unmapped_identities = identity_map_response.unmapped_identities
-    ```
-
-4. マッピングされた結果とマッピングされていない結果をループ処理するか、ルックアップを行います。次の例ではルックアップを行います:
-
-   ```py
-    mapped_identity = mapped_identities.get("email1@example.com")
-    if mapped_identity is not None:
-        raw_uid = mapped_identity.get_raw_uid()
-    else:
-        unmapped_identity = unmapped_identities.get("email1@example.com")
-        reason = unmapped_identity.get_reason()
    ```
 
 #### Monitor rotated salt buckets
