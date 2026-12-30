@@ -1,46 +1,23 @@
-# Website
+# Contribution Terms (IPR)
 
-This website is built using [Docusaurus 3](https://docusaurus.io/), a modern static website generator. We've settled on using npm as our package manager - please make sure you use that instead of yarn.
+**Read this before filing any issues and Pull Requests..**
 
-## Requirements
+By submitting a contribution to this repository (including a pull request, issue, comment, or other material), you agree, on behalf of yourself and any entity you represent, that:
 
-Node.js 24 LTS is required (the `engines` field in `package.json` requires `>=24`). The version is pinned in `.nvmrc`, so `nvm use` selects it.
+**(a) Copyright.** Your contribution is licensed to IAB Tech Lab under the license as described in LICENSE,md file in this repository. For example, it is Creative Commons Attribution 3.0 or 4.0 License for specifications and guidance documents and for software code in the repository, the Apache License 2.0, and may be used, modified, and made available to the public under that license.
 
-Current versions of node confirmed working:
-* 24.22.1 (macOS via `nvm`)
+**(b) Patents.** You grant IAB Tech Lab and each implementer of the this Specification and/or Software a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable license under any patent claims owned or controlled by you or your affiliates that are necessarily infringed by implementing the portions of the Specification that incorporate your contribution, to make, have made, use, sell, offer to sell, import, and otherwise distribute implementations of the Specification and /or Software. This license terminates as to any party that asserts a patent infringement claim against an implementation of the Specification.
 
-## Installation
+**(c) Authority.** You have the right to submit the contribution and grant these licenses, including, if you are contributing on behalf of your employer, your employer's authorization.
 
-```
-npm i
-```
+**(d) IAB Tech Lab members.** If you are an IAB Tech Lab member, your contributions remain subject to the [IAB Tech Lab IPR Policy,](https://iabtechlab.com/ipr-iab-techlab/acknowledge-ipr/) which controls in the event of any conflict with these terms.
 
-After you've checked out the repo (and whenever you pull in new changes) you should run this command to install any new packages.
+If you cannot agree to these terms, please do not submit a contribution and contact support@iabtechlab.com instead.
 
-## Local development
+Licensing of the repository:  Full terms are described in LICENSE.md
 
-```
-npm start
-```
+**Do not file anything you consider confidential. This repository is public. Rate cards, deal terms, client names and inventory data filed here are public the moment you press submit. Anonymise your examples.**
 
-This starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server. Config changes (e.g. changes to `docusaurus.config.js` and similar) may require you to restart the npm task.
+## Code of conduct
 
-## Build
-
-```
-npm run build
-```
-
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-## Build all languages
-
-```
-npm run build && npm run serve
-```
-
-This command generates static content in all supported languages into the `build` directory and serves it to `http://localhost:3006/`.
-
-## Deployment
-
-Whenever the `main` branch is updated, it triggers the [Deploy to GitHub Pages](https://github.com/IABTechLab/uid2docs/actions/workflows/deploy.yml) workflow, which automatically builds the site and updates the deployment.
+Participation is governed by CODE_OF_CONDUCT.md. Debate the specification, not the people commenting on it.
