@@ -19,27 +19,28 @@
     "lint": "eslint \"src/**/*.{js,jsx,ts,tsx}\" --parser-options=project:tsconfig.json"
   },
   "dependencies": {
-    "@docusaurus/core": "^3.9.2",
-    "@docusaurus/plugin-google-tag-manager": "^3.9.2",
-    "@docusaurus/preset-classic": "^3.9.2",
-    "@docusaurus/theme-common": "^3.9.2",
     "@mdx-js/react": "^3.1.0",
-    "@types/lodash": "^4.17.17",
     "clsx": "^2.1.1",
-    "docusaurus-plugin-image-zoom": "^2.0.0",
-    "docusaurus-plugin-sass": "^0.2.6",
+    "lodash": "^4.18.0",
     "lottie-react": "^2.4.1",
     "prism-react-renderer": "^2.4.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "sass": "1.75.0"
+    "react-router": "5.3.4"
   },
   "devDependencies": {
+    "@docusaurus/core": "^3.9.2",
     "@docusaurus/module-type-aliases": "^3.9.2",
+    "@docusaurus/plugin-google-tag-manager": "^3.9.2",
+    "@docusaurus/preset-classic": "^3.9.2",
+    "@docusaurus/theme-common": "^3.9.2",
     "@tsconfig/docusaurus": "^2.0.3",
+    "@types/lodash": "^4.17.17",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.1",
     "@typescript-eslint/eslint-plugin": "^7.7.1",
+    "docusaurus-plugin-image-zoom": "^2.0.0",
+    "docusaurus-plugin-sass": "^0.2.6",
     "eslint": "^8.57.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-mdx": "^3.1.5",
@@ -47,6 +48,7 @@
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "eslint-plugin-yml": "^1.14.0",
     "prettier": "^3.5.3",
+    "sass": "1.75.0",
     "typescript": "^5.6.3"
   },
   "overrides": {
